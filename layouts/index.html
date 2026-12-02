@@ -1,647 +1,832 @@
-{{ define "header-bottom" }}
-<section></section>
-{{ end }}
+{{/*
+  AppsCode homepage (2026-12 redesign).
+  Copy lives in data/products/appscode/home.json; styles in static/assets/css/home.css
+  (design tokens documented at the top of that file); behaviour in static/assets/js/home.js.
+  Every class is prefixed "hp-" so nothing collides with Bulma or main.js selectors.
+  Icons are inline SVG via partials/home/icon.html.
+*/}}
 
-{{ define "main" }}
-
-{{ $p := $.Site.Data.products.appscode}}
-
-<!--==================== hero-area start 2026 ====================-->
-<section class="hero-area-2026 bg-hero-gradient">
-  <div class="container">
-    <div class="columns is-vcentered is-variable is-8">
-      <!-- Left Side -->
-      <div class="column is-6 is-full-touch">
-        <div class="left-content">
-          <div class="tag">
-            <span class="circle-dot"></span>
-            {{ $p.index.hero.tag }}
-          </div>
-
-          <h1>
-            {{ $p.index.hero.title_main }}<br>
-            <span class="has-text-primary">{{ $p.index.hero.title_highlight }}</span>
-          </h1>
-
-          <p>
-            {{ $p.index.hero.description }}
-          </p>
-
-          <div class="buttons mb-6">
-            {{ range $p.index.hero.buttons }}
-            <a href="{{ .url }}"
-              class="button ac-button {{ if .is_primary }}is-primary{{ end }} {{ if .is_white }}is-white{{ end }} is-medium">
-              {{ .text }}
-              <span class="icon is-small ml-2">
-                <iconify-icon {{ printf "icon=%s" .lucide_icon | safeHTMLAttr }} width="24" height="24"></iconify-icon>
-              </span>
-            </a>
-            {{ end }}
-          </div>
-
-          <div class="data-show-case-wrapper">
-            {{ range $p.index.hero.stats }}
-            <div class="data-show-case">
-              <span class="icon">
-                <iconify-icon {{ printf "icon=%s" .lucide_icon | safeHTMLAttr }} width="20" height="20"
-                  style="color: {{ .icon_color }}"></iconify-icon>
-              </span>
-              <div>
-                <p class="strong">{{ .value }}</p>
-                <p>{{ .label }}</p>
-              </div>
-            </div>
-            {{ end }}
-          </div>
-        </div>
-      </div>
-      <!-- Right Side -->
-      <div class="column is-6 is-hidden-touch pos-relative h-600">
-
-        <!-- Concentric circles -->
-        <div class="pos-absolute top-50 left-50 orbit-circle" style="animation-delay: -0s;"></div>
-        <div class="pos-absolute top-50 left-50 orbit-circle" style="animation-delay: -1.25s;"></div>
-        <div class="pos-absolute top-50 left-50 orbit-circle" style="animation-delay: -2.5s;"></div>
-        <div class="pos-absolute top-50 left-50 orbit-circle" style="animation-delay: -3.75s;"></div>
-        <div class="pos-absolute top-50 left-50 orbit-circle" style="animation-delay: -5s;"></div>
-        <div class="pos-absolute top-50 left-50 orbit-circle" style="animation-delay: -6.25s;"></div>
-
-        <!-- Center Cloud Icon -->
-        <div
-          class="pos-absolute top-50 left-50 anim-float-center z-1 box is-shadowless shadow-custom br-16 has-background-white is-flex is-align-items-center is-justify-content-center w-96">
-          <iconify-icon icon="lucide:cloud" width="48" height="48" style="color: #00A550"></iconify-icon>
-        </div>
-
-        <!-- Floating Cards — data from data/homepage/hero_cards.json -->
-        {{ $cards := (index site.Data.products.appscode.hero_cards "cards") }}
-        {{ range $i, $card := $cards }}
-        {{ $idx := add $i 1 }}
-        <div class="pos-absolute card-offset-{{ $idx }} z-1">
-          <div class="bubble-animation-x" style="animation-duration: {{ $card.wobble_duration }};">
-            <div
-              class="box is-shadowless shadow-custom {{ $card.border_class }} br-12 has-background-white is-flex is-align-items-center py-2 px-3">
-              <span class="{{ $card.icon_bg }} {{ $card.icon_color }} mr-3 br-8 w-36">
-                <iconify-icon class="icon-svg" {{ printf "icon=%s" $card.lucide_icon | safeHTMLAttr }} width="20"
-                  height="20"></iconify-icon>
-              </span>
-              <div>
-                <p class="{{ $card.label_color }} has-text-weight-bold is-uppercase text-tiny">{{ $card.label }}</p>
-                <p class="text-sm-bold mb-0">{{ $card.name }}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        {{ end }}
-
-      </div>
-    </div>
-  </div>
-</section>
-<!--==================== hero-area end 2026 ====================-->
-
-
-<!--==================== trusted logo area start  ====================-->
-<section class="section-padding trusted-companies-area">
-  <div class="container has-text-centered">
-    <h2 class="title">
-      {{ $p.index.trusted_companies.title_main }} <span class="has-text-primary">{{
-        $p.index.trusted_companies.title_highlight }}</span>
-    </h2>
-    <div class="columns is-centered is-vcentered">
-      <div class="column is-12">
-        <div class="social-prove-brand-area">
-          <div class="brand-image-wrapper owl-carousel" id="brand-image-wrapper">
-            {{ range $customer := $.Site.Data.customers }}
-            {{ if $customer.show }}
-            <div class="single-brand"><img src="{{ $customer.logo }}" alt="{{ $customer.name }}" loading="eager"
-                height="32"></div>
-            {{ end }}
-            {{ end }}
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!--==================== trusted logo area end  ====================-->
-
-<!--==================== our products area start  ====================-->
-<section id="products-area" class="section-padding products-area">
-  <div>
-    <div class="container has-text-centered ">
-
-      <div class="section-title">
-        <div class="tag section-tag">
-          {{ $p.index.products_area.tag }}
-        </div>
-
-        <h2>
-          {{ $p.index.products_area.title }}
-        </h2>
-
-        <p class="subtitle">
-          {{ $p.index.products_area.subtitle }}
-        </p>
-      </div>
-
-    </div>
-  </div>
-  <div class="container">
-    <!-- tabs start  -->
-    <div class="tabs is-centered is-medium">
-      <ul class="is-marginless">
-        {{ range $index, $prod := site.Data.products.appscode.products_tabs.productsTabs }}
-        <li class="prod-nav-btn is-prod-{{ $prod.key }} {{ if eq $index 0 }}is-active{{ end }}"
-          data-target="prod-{{ $prod.key }}">
-          <a
-            class="{{ if eq $index 0 }}has-text-primary has-text-weight-bold{{ else }}has-text-grey font-medium{{ end }}">
-            <span class="icon is-small">
-              <iconify-icon {{ printf "icon=%s" $prod.lucide_icon | safeHTMLAttr }} width="16"
-                height="16"></iconify-icon>
-            </span>
-            <span>{{ $prod.title }}</span>
-          </a>
-        </li>
-        {{ end }}
-      </ul>
-    </div>
-    <!-- tabs end  -->
-
-    <!-- product cards start  -->
-    <div class="product-cards-container">
-      {{ range $index, $prod := site.Data.products.appscode.products_tabs.productsTabs }}
-      <div
-        class="product-card is-prod-{{ $prod.key }} prod-content {{ if ne $index 0 }}is-hidden{{ else }}is-active{{ end }}"
-        id="prod-{{ $prod.key }}">
-        <div class="product-header">
-          <div class="columns is-vcentered">
-            <div class="column">
-              <div class="is-flex is-gap-16 mb-4">
-                <div class="product-logo-box">
-                  <img src="{{ $prod.logo }}" alt="{{ $prod.title }}" width="32">
-                </div>
-                <div class="is-flex is-flex-direction-column">
-                  <h3 class="title mb-0">{{ $prod.title }}</h3>
-                  <div class="mt-4">
-                    <p class="subtitle mb-8">{{ $prod.tagline }}</p>
-                    <p class="description">{{ $prod.description }}</p>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-            <div class="column is-narrow">
-              <div class="buttons is-flex-direction-column">
-                <a href="{{ $prod.website_url }}" class="button ac-button is-primary is-fullwidth">
-                  <iconify-icon icon="lucide:external-link" width="16" height="16"></iconify-icon>
-                  Visit Site
-                </a>
-                <a href="{{ $prod.docs_url }}" class="button ac-button is-black is-fullwidth">
-                  <iconify-icon icon="lucide:book-open" width="16" height="16"></iconify-icon>
-                  Docs
-                </a>
-                <a href="{{ $prod.github_url }}" class="button ac-button is-white is-fullwidth">
-                  <iconify-icon icon="lucide:github" width="16" height="16"></iconify-icon>
-                  GitHub
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="p-32">
-          <div class="columns is-variable is-8">
-            <div class="column is-5">
-              <div class="key-features">
-                <h4>
-                  <span class="icon">
-                    <iconify-icon icon="lucide:zap" width="18" height="18"></iconify-icon>
-                  </span>
-                  Key Features
-                </h4>
-                <div class="features-grid">
-                  {{ range $prod.key_features }}
-                  <div class="feature-item">
-                    <span class="feature-icon">
-                      <iconify-icon icon="lucide:check-circle" width="16" height="16"></iconify-icon>
-                    </span>
-                    <span>{{ . }}</span>
-                  </div>
-                  {{ end }}
-                </div>
-              </div>
-            </div>
-
-            <div class="column">
-              <div class="use-case-numbers-wrapper">
-                <div class="common-use-cases-wrapper">
-                  <h4>Common Use Cases</h4>
-                  <div class="use-cases-grid">
-                    {{ range $prod.use_cases }}
-                    <div class="use-case-item">
-                      {{ . }}
-                    </div>
-                    {{ end }}
-                  </div>
-                </div>
-
-                <div class="numbers-wrapper">
-                  <h4>By the Numbers</h4>
-                  <div class="stats-grid">
-                    {{ range $prod.stats }}
-                    <div class="stat-item">
-                      <div class="stat-value">{{ .value }}</div>
-                      <div class="stat-label">{{ .label }}</div>
-                    </div>
-                    {{ end }}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="cta-banner mt-6">
-            <div class="cta-banner-text">
-              <h4>Ready to get started with {{ $prod.title }}?</h4>
-              <p>Explore our documentation or contact our team for a demo.</p>
-            </div>
-            <div class="cta-buttons">
-              <a href="{{ $prod.docs_url }}" class="button ac-button is-primary">Get Started</a>
-              <a href="{{ site.Params.domain_appscode }}/contact" class="button ac-button is-white">Schedule Demo</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      {{ end }}
-    </div>
-    <!-- product cards end  -->
-  </div>
-
-  <!--==================== our products area end  ====================-->
-</section>
-
-<!--==================== cta section start  ====================-->
-<section class="section-padding small-cta-area">
-  <div class="container">
-    <div class="cta-container has-text-centered">
-      <div class="cta-grid"></div>
-      <div class="cta-glow"></div>
-      <div class="shape-rect"></div>
-      <div class="shape-circle"></div>
-
-      <div>
-        <h3>
-          {{ $p.index.small_cta.title }}
-        </h3>
-        <p class="subtitle mb-16">
-          {{ $p.index.small_cta.subtitle }}
-        </p>
-        <a href="{{ site.Params.domain_appscode }}{{ $p.index.small_cta.button.url }}"
-          class="button ac-button is-primary is-medium">
-          {{ $p.index.small_cta.button.text }}
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-<!--==================== cta section end  ====================-->
-
-<!--==================== our services area start  ====================-->
-<section id="services-section" class="section-padding services-section">
-  <div class="services-bg-glow"></div>
-  <div class="service-shape-1"></div>
-  <div class="container">
-
-    <div class="section-title has-text-centered">
-      <div class="tag section-tag">
-        {{ $p.index.services_area.tag }}
-      </div>
-
-      <h2>
-        {{ $p.index.services_area.title }}
-      </h2>
-
-      <p class="subtitle">
-        {{ $p.index.services_area.subtitle }}
-      </p>
-    </div>
-
-    {{ $servicesData := .Site.Data.services.services_menu.servicesMenu }}
-    <div class="services-wrapper">
-      <aside class="services-sidebar">
-        <p class="type-text mb-8">{{ $p.index.services_area.sidebar_title }}</p>
-
-        <ul class="services-nav">
-          {{ range $index, $cat := $servicesData }}
-          {{ $catID := $cat.title | urlize }}
-          <li class="service-nav-btn {{ if eq $index 0 }}is-active{{ end }}" data-target="service-{{ $catID }}">
-            <span class="svc-icon">
-              <iconify-icon {{ printf "icon=%s" $cat.lucide_icon | safeHTMLAttr }} width="16"
-                height="16"></iconify-icon>
-            </span>
-            <span class="{{ if eq $index 0 }}has-text-weight-semibold{{ end }}">{{ $cat.title }}</span>
-          </li>
-          {{ end }}
-        </ul>
-      </aside>
-
-      <div class="services-content-wrapper is-fullwidth">
-        {{ range $index, $cat := $servicesData }}
-        {{ $catID := $cat.title | urlize }}
-        <main class="services-content {{ if eq $index 0 }}is-active{{ else }}is-hidden{{ end }}"
-          id="service-{{ $catID }}">
-          <div class="content-header">
-            <div class="service-shape-2"></div>
-            <div class="is-flex is-align-items-center is-gap-16">
-              <div class="header-icon-wrapper">
-                <div class="header-icon">
-                  <iconify-icon {{ printf "icon=%s" $cat.lucide_icon | safeHTMLAttr }} width="32"
-                    height="32"></iconify-icon>
-                </div>
-                <div class="header-icon-badge">
-                  <iconify-icon icon="lucide:check-circle" width="14" height="14"></iconify-icon>
-                </div>
-              </div>
-              <div class="is-flex is-flex-direction-column is-gap-8">
-                <h3>{{ $cat.title }}</h3>
-                <p class="subtitle">{{ $cat.description }}</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="service-content-body">
-            <h4 class="title">Key Offerings</h4>
-            <div class="columns is-multiline">
-              {{ range $cat.offerings }}
-              <div class="column is-6">
-                {{ $offeringURL := .url | default (printf "/services/%s" .id) }}
-                <a href="{{ $offeringURL }}" class="single-offering display-block">
-                  <div class="is-flex is-align-items-center is-gap-8">
-                    <div class="offering-check">
-                      <iconify-icon icon="lucide:check-circle" width="20" height="20"></iconify-icon>
-                    </div>
-                    <h3>{{ .title }}</h3>
-                  </div>
-                  <p>{{ .description }}</p>
-                  <div class="is-flex is-align-items-center is-gap-8 is-size-7 has-text-success has-text-weight-bold">
-                    <span class="has-text-weight-semibold">Learn more</span>
-                    <iconify-icon icon="lucide:arrow-right" width="16" height="16"></iconify-icon>
-                  </div>
-                </a>
-              </div>
-              {{ end }}
-            </div>
-
-            <div class="service-cta-bar">
-              <div>
-                <p class="has-text-weight-semibold">Interested in {{ $cat.title }}?</p>
-                <p class="is-size-7 has-text-grey">Connect with our experts to discuss your requirements</p>
-              </div>
-              <div class="buttons">
-                <a href="{{ site.Params.domain_appscode }}/contact"
-                  class="button ac-button is-primary is-small mr-0">Schedule Consultation</a>
-                <a href="{{ site.Params.docs_url }}"
-                  class="button ac-button is-small service-cta-outline-btn">Documentation</a>
-              </div>
-            </div>
-          </div>
-        </main>
-        {{ end }}
-      </div>
-    </div>
-    <div class="simple-stats-wrapper columns">
-      {{ range $p.index.services_area.stats }}
-      <div class="column is-4">
-        <div class="stat-card">
-          <div class="icon-box {{ if .is_neutral }}stat-icon-neutral{{ end }}">
-            <iconify-icon {{ printf "icon=%s" .lucide_icon | safeHTMLAttr }} width="24" height="24"></iconify-icon>
-          </div>
-          <p class="strong">{{ .value }}</p>
-          <p class="subtext">{{ .label }}</p>
-        </div>
-      </div>
-      {{ end }}
-    </div>
-  </div>
-
-
-  </div>
-
-</section>
-<!--==================== our services area end  ====================-->
-
-<div class="bg-gradient-1">
-  <!-- ==========================testimonial area 2022 start ==========================  -->
-  <section class="testimonial-area section-padding">
-
-    <div class="container">
-      <div class="columns is-vcentered">
-        <div class="column is-4">
-          <div class="section-title">
-            <h2 class="is-gradient">{{ $p.index.testimonials_area.title_main }} <span class="has-text-weight-light">{{
-                $p.index.testimonials_area.title_highlight }}</span></h2>
-            <p>{{ $p.index.testimonials_area.subtitle }}</p>
-          </div>
-          <!-- arrows start  -->
-          <div class="arrows">
-            <button class="button arrow is-rounded customPrevBtn" title="Previous">
-              <span class="icon">
-                <iconify-icon icon="heroicons:arrow-small-left" width="24" height="24"></iconify-icon>
-              </span>
-            </button>
-            <button class="button arrow is-rounded customNextBtn" title="Next">
-              <span class="icon">
-                <iconify-icon icon="heroicons:arrow-small-right" width="24" height="24"></iconify-icon>
-              </span>
-            </button>
-          </div>
-          <!-- arrows end -->
-        </div>
-        <div class="column is-8">
-          <!-- owl-carousel -->
-          <div class="testimonial-carousel-wrapper owl-carousel testimonial-carousel">
-            {{ range $user := $.Site.Data.testimonials }}
-            <!-- single testimonial item start  -->
-            <div class="single-testimonial-item">
-              <!-- user info wrapper start  -->
-              <div class="user-info-wrapper">
-                <figure class="image is-64x64">
-                  <img class="is-rounded" src="{{ $user.profile }}" alt="{{ $user.name }}" loading="lazy" height="64"
-                    width="64" decoding="async">
-                </figure>
-                <div class="user-info">
-                  <p class="name">{{ $user.name }}</p>
-                  <p>{{ $user.job }}{{ if $user.companyKey }} at
-                    <span class="is-capitalized">{{ $user.companyKey }}</span>{{
-                    end }}
-                  </p>
-                </div>
-              </div>
-              <!-- user info wrapper end -->
-              <p>{{ $user.testimonial | safeHTML }}</p>
-            </div>
-            {{ end }}
-          </div>
-          <!-- single testimonial item end -->
-        </div>
-      </div>
-    </div>
-  </section>
-  <!--========================== testimonial area 2022 end  ==========================-->
-
-</div>
-
-<!-- ==================== final cta area start =======================  -->
-<section class="final-cta-section section-padding">
-  <!-- Decorative background shapes -->
-  <div class="cta-shape-rect-top"></div>
-  <div class="cta-shape-circle-bottom"></div>
-  <div class="cta-bg-glow-left"></div>
-  <div class="cta-bg-glow-right"></div>
-
-  <div class="container final-cta-container">
-
-    <div class="section-title has-text-centered">
-      <div class="tag section-tag">
-        <iconify-icon icon="lucide:sparkles" width="16" height="16"></iconify-icon>
-        {{ $p.index.final_cta.tag }}
-      </div>
-
-      <h2>
-        {{ $p.index.final_cta.title_main }} <br>
-        <span class="headline-accent">{{ $p.index.final_cta.title_highlight }}</span>
-      </h2>
-
-      <p class="subtitle">
-        {{ $p.index.final_cta.subtitle }}
-      </p>
-    </div>
-    <div class="cta-benefits">
-      {{ range $p.index.final_cta.benefits }}
-      <div class="benefit-item">
-        <div class="feature-icon-box">
-          <iconify-icon {{ printf "icon=%s" .lucide_icon | safeHTMLAttr }} width="24" height="24"></iconify-icon>
-        </div>
-        <p class="subtext">{{ .text }}</p>
-      </div>
-      {{ end }}
-    </div>
-
-    <div class="buttons is-centered mb-6">
-      <a href="{{ site.Params.domain_appscode }}{{ $p.index.final_cta.button_primary.url }}"
-        class="button ac-button is-primary is-medium">
-        {{ $p.index.final_cta.button_primary.text }}
-        <span class="icon is-small ml-2">
-          <iconify-icon icon="lucide:arrow-right" width="18" height="18"></iconify-icon>
-        </span>
-      </a>
-      <a href="{{ $p.index.final_cta.button_secondary.url }}" class="button ac-button is-white is-medium">{{
-        $p.index.final_cta.button_secondary.text }}</a>
-    </div>
-
-    <div class="cta-social-proof">
-      <span class="dot-pulse"></span>
-      <p class="is-size-7 has-text-weight-medium has-text-grey">{{ $p.index.final_cta.social_proof }}</p>
-    </div>
-
-  </div>
-</section>
-
-<!-- ==================== final cta area end =======================  -->
-
+{{ define "head-footer" }}
 <script>
-  window.addEventListener('load', function () {
-    jQuery('a:contains("KubeDB")').click(function () {
-      gtag('event', 'conversion', {
-        'send_to': 'AW-10933819571/j5J-CL2sweQDELOx090o'
-      });
-    })
-
-    // Services Tab Logic
-    const serviceBtns = document.querySelectorAll('.service-nav-btn');
-    const serviceContents = document.querySelectorAll('.services-content');
-
-    serviceBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        // Remove active from all buttons
-        serviceBtns.forEach(b => {
-          b.classList.remove('is-active');
-          const span = b.querySelector('span:last-child');
-          if (span) span.classList.remove('has-text-weight-semibold');
-        });
-
-        // Add active to current
-        btn.classList.add('is-active');
-        const span = btn.querySelector('span:last-child');
-        if (span) span.classList.add('has-text-weight-semibold');
-
-        // Hide all contents
-        serviceContents.forEach(content => {
-          content.classList.add('is-hidden');
-          content.classList.remove('is-active');
-        });
-
-        // Show target content
-        const targetId = btn.getAttribute('data-target');
-        const targetContent = document.getElementById(targetId);
-        if (targetContent) {
-          targetContent.classList.remove('is-hidden');
-          targetContent.classList.add('is-active');
-        }
-      });
-    });
-
-    // Products Tab Logic
-    const prodBtns = document.querySelectorAll('.prod-nav-btn');
-    const prodContents = document.querySelectorAll('.prod-content');
-
-    prodBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        // Remove active from all buttons
-        prodBtns.forEach(b => {
-          b.classList.remove('is-active');
-          const link = b.querySelector('a');
-          if (link) {
-            link.classList.remove('has-text-primary', 'has-text-weight-bold');
-            link.classList.add('has-text-grey', 'font-medium');
-          }
-        });
-
-        // Add active to current
-        btn.classList.add('is-active');
-        const link = btn.querySelector('a');
-        if (link) {
-          link.classList.add('has-text-primary', 'has-text-weight-bold');
-          link.classList.remove('has-text-grey', 'font-medium');
-        }
-
-        // Hide all contents
-        prodContents.forEach(content => {
-          content.classList.add('is-hidden');
-          content.classList.remove('is-active');
-        });
-
-        // Show target content
-        const targetId = btn.getAttribute('data-target');
-        const targetContent = document.getElementById(targetId);
-        if (targetContent) {
-          targetContent.classList.remove('is-hidden');
-          targetContent.classList.add('is-active');
-        }
-      });
-    });
-  });
+    // Hide .hp-reveal elements until home.js animates them in; if the script
+    // never runs, show everything after 2.5s instead of leaving them hidden.
+    document.documentElement.classList.add("hp-js");
+    setTimeout(function () { if (!window.__hpReady) document.documentElement.classList.remove("hp-js"); }, 2500);
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+{{ with resources.Get "/assets/css/home.css" | resources.Minify | resources.Fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+{{ end }}
 {{ end }}
 
-{{ define "testimonial" }}
-<section></section>
+{{/* ============================== Navigation ============================== */}}
+{{ define "header" }}
+{{ $h := site.Data.products.appscode.home }}
+{{ $ver := "" }}{{ range site.Data.products.kubedb.versions }}{{ if and (not $ver) (ne .version "master") }}{{ $ver = .version }}{{ end }}{{ end }}
+<a class="hp-skip pt-8 pr-14 pb-8 pl-14" href="#main">Skip to content</a>
+<header class="hp-header" id="hpHeader">
+    <iframe src="/notification-top/" id="notification" frameborder="0" scrolling="no" style="display: flex; width: 100%; height: 0px;" title="notification"></iframe>
+    <script>
+        window.addEventListener("message", function (event) {
+            var baseURL = "{{ site.BaseURL }}".replace(/\/$/, "");
+            if (event.origin !== baseURL) { return; }
+            document.querySelector("#notification").style.height = event.data + "px";
+        }, false);
+    </script>
+
+    <nav class="hp-nav is-relative" aria-label="Primary">
+        <div class="hp-container hp-nav__bar is-flex is-align-items-center">
+            <a class="hp-nav__logo" href="/" aria-label="AppsCode home">
+                <img src="{{ site.Data.products.appscode.logo.src }}" alt="AppsCode" width="132" height="28" loading="eager">
+            </a>
+
+            <ul class="hp-nav__links is-align-items-center m-0 p-0" role="list">
+                <li class="hp-nav__item hp-nav__item--mega">
+                    <button class="hp-nav__link is-inline-flex is-align-items-center pt-0 pr-12 pb-0 pl-12" type="button" aria-expanded="false" aria-controls="hpMega" data-hp-mega>
+                        Products {{ partial "home/icon.html" (dict "name" "chevron-down" "size" 14 "class" "hp-nav__chev") }}
+                    </button>
+                    <div class="hp-mega" id="hpMega" hidden>
+                        <div class="hp-mega__grid">
+                            <div class="hp-mega__main p-20">
+                                <p class="hp-mega__heading mb-12">Products</p>
+                                <ul class="hp-mega__primary" role="list">
+                                    {{ range $h.nav.products }}
+                                    <li>
+                                        <a class="hp-mega__product is-flex is-relative p-16" href="{{ .url }}">
+                                            <span class="hp-mega__icon"><img src="{{ .icon }}" alt="" width="24" height="24" loading="lazy"></span>
+                                            <span class="hp-mega__body">
+                                                <span class="hp-mega__cat is-block">{{ .category }}</span>
+                                                <span class="hp-mega__title is-block mt-4">{{ .title }}</span>
+                                                <span class="hp-mega__desc is-block mt-4">{{ .description }}</span>
+                                            </span>
+                                            {{ partial "home/icon.html" (dict "name" "arrow-up-right" "size" 14 "class" "hp-mega__go") }}
+                                        </a>
+                                    </li>
+                                    {{ end }}
+                                </ul>
+                            </div>
+                            <div class="hp-mega__aside p-20">
+                                <p class="hp-mega__heading mb-12">More tools</p>
+                                <ul role="list">
+                                    {{ range $h.nav.products_secondary }}
+                                    <li><a class="hp-mega__mini is-block pt-10 pr-12 pb-10 pl-12" href="{{ .url }}"><span class="hp-mega__title is-flex is-align-items-center is-justify-content-space-between">{{ .title }}{{ partial "home/icon.html" (dict "name" "arrow-right" "size" 13 "class" "hp-mega__go") }}</span><span class="hp-mega__desc is-block mt-4">{{ .description }}</span></a></li>
+                                    {{ end }}
+                                </ul>
+                                <p class="hp-mega__heading mt-20 mb-8">Resources</p>
+                                <ul class="hp-mega__res" role="list">
+                                    {{ range $h.nav.resources }}
+                                    <li><a class="is-flex is-align-items-center pt-6 pb-6" href="{{ .url }}">{{ partial "home/icon.html" (dict "name" .icon "size" 15) }}{{ .title }}</a></li>
+                                    {{ end }}
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="hp-mega__foot is-flex is-align-items-center is-justify-content-space-between pt-12 pr-20 pb-12 pl-20">
+                            {{ with $ver }}
+                            <a class="hp-mega__release is-inline-flex is-align-items-center" href="https://kubedb.com/docs/{{ . }}/CHANGELOG-{{ . }}/"><span class="hp-pill__tag is-inline-flex is-align-items-center">New</span><span>KubeDB {{ . }} is out</span><span class="hp-mega__muted">Read the changelog</span>{{ partial "home/icon.html" (dict "name" "arrow-right" "size" 13 "class" "hp-mega__go") }}</a>
+                            {{ end }}
+                            {{ with $h.nav.mega_footer }}
+                            <span class="hp-mega__help"><span class="hp-mega__muted">{{ .text }}</span> <a href="{{ .link_url }}">{{ .link_text }} →</a></span>
+                            {{ end }}
+                        </div>
+                    </div>
+                </li>
+                {{ range $h.nav.links }}
+                <li class="hp-nav__item"><a class="hp-nav__link is-inline-flex is-align-items-center pt-0 pr-12 pb-0 pl-12" href="{{ .url }}">{{ .title }}</a></li>
+                {{ end }}
+            </ul>
+
+            <div class="hp-nav__actions is-align-items-center">
+                <a class="hp-nav__link hp-nav__signin is-inline-flex is-align-items-center pt-0 pr-12 pb-0 pl-12" href="{{ $h.nav.sign_in.url }}">{{ $h.nav.sign_in.text }}</a>
+                <span class="hp-nav__divider" aria-hidden="true"></span>
+                <a class="hp-btn hp-btn--secondary hp-btn--sm is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ $h.nav.demo.url }}">{{ $h.nav.demo.text }}</a>
+                <a class="hp-btn hp-btn--primary hp-btn--sm is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ $h.nav.primary.url }}">{{ $h.nav.primary.text }}</a>
+            </div>
+
+            <button class="hp-nav__toggle ml-auto" type="button" aria-expanded="false" aria-controls="hpSheet" aria-label="Open menu" data-hp-sheet>
+                <span></span><span></span>
+            </button>
+        </div>
+
+        <div class="hp-sheet pt-16 pr-0 pb-24 pl-0" id="hpSheet" hidden>
+            <div class="hp-container">
+                <p class="hp-label">Products</p>
+                <ul class="hp-sheet__products" role="list">
+                    {{ range $h.nav.products }}
+                    <li>
+                        <a class="hp-mega__product is-flex p-14" href="{{ .url }}">
+                            <span class="hp-mega__icon"><img src="{{ .icon }}" alt="" width="24" height="24" loading="lazy"></span>
+                            <span><span class="hp-mega__title is-block">{{ .title }}</span><span class="hp-mega__desc is-block mt-3">{{ .description }}</span></span>
+                        </a>
+                    </li>
+                    {{ end }}
+                </ul>
+                <ul class="hp-sheet__links" role="list">
+                    {{ range $h.nav.links }}<li><a href="{{ .url }}">{{ .title }}</a></li>{{ end }}
+                    <li><a href="{{ $h.nav.sign_in.url }}">{{ $h.nav.sign_in.text }}</a></li>
+                </ul>
+                <div class="hp-sheet__ctas mt-20">
+                    <a class="hp-btn hp-btn--primary is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ $h.nav.primary.url }}">{{ $h.nav.primary.text }}</a>
+                    <a class="hp-btn hp-btn--secondary is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ $h.nav.demo.url }}">{{ $h.nav.demo.text }}</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
 {{ end }}
 
-{{ define "customer-logos" }}
-<section></section>
+{{/* ============================== Main ============================== */}}
+{{ define "main" }}
+{{ $h := site.Data.products.appscode.home }}
+{{ $ver := "" }}{{ range site.Data.products.kubedb.versions }}{{ if and (not $ver) (ne .version "master") }}{{ $ver = .version }}{{ end }}{{ end }}
+{{ $arrow := partial "home/icon.html" (dict "name" "arrow-right" "size" 16) }}
+<main class="hp" id="main">
+
+    <!-- Hero Start -->
+    <section class="hp-hero is-relative is-clipped" aria-labelledby="hpHeroTitle">
+        <div class="hp-hero__bg" aria-hidden="true">
+            <div class="hp-hero__dots"></div>
+        </div>
+        <div class="hp-container">
+            <div class="hp-hero__copy">
+                {{ with $ver }}
+                <a class="hp-pill hp-rise is-relative is-inline-flex is-align-items-center pt-0 pr-12 pb-0 pl-4 has-text-weight-medium" href="https://kubedb.com/docs/{{ . }}/CHANGELOG-{{ . }}/">
+                    <span class="hp-pill__tag is-inline-flex is-align-items-center pt-0 pr-10 pb-0 pl-10">{{ $h.hero.eyebrow_prefix }}</span>
+                    <span>KubeDB {{ . }}<span class="hp-pill__extra"> — {{ $h.hero.eyebrow_text }}</span></span>
+                    {{ partial "home/icon.html" (dict "name" "arrow-right" "size" 14) }}
+                </a>
+                {{ end }}
+                <h1 class="hp-display hp-rise" id="hpHeroTitle">
+                    <span class="hp-display__main">{{ $h.hero.title }}</span>
+                    <span class="hp-display__muted">{{ $h.hero.title_muted }}</span>
+                </h1>
+                <p class="hp-lede hp-rise">{{ $h.hero.subtitle }}</p>
+                <div class="hp-actions hp-rise is-flex is-flex-wrap-wrap">
+                    <a class="hp-btn hp-btn--primary hp-btn--lg is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ $h.hero.cta_primary.url }}">{{ $h.hero.cta_primary.text }} {{ $arrow }}</a>
+                    <a class="hp-btn hp-btn--secondary hp-btn--lg is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ $h.hero.cta_secondary.url }}">{{ partial "home/icon.html" (dict "name" "calendar" "size" 16 "class" "hp-btn__lead") }}{{ $h.hero.cta_secondary.text }}</a>
+                </div>
+                <div class="hp-hero__runs hp-rise">
+                    <span class="hp-label">{{ $h.hero.platforms_title }}</span>
+                    <ul role="list">{{ range $h.hero.platforms }}<li>{{ partial "home/tech.html" (dict "name" . "size" 15) }}{{ . }}</li>{{ end }}</ul>
+                </div>
+            </div>
+
+            <!-- Product stage: console + terminal -->
+            <div class="hp-hero__visual hp-rise">
+                <div class="hp-stage is-relative" data-hp-demo>
+                    <div class="hp-stage__frame">
+{{ $c := $h.hero.console }}
+                        {{ $dbl := dict }}{{ range $h.databases.items }}{{ $dbl = merge $dbl (dict .name .logo) }}{{ end }}
+                        <div class="hp-app hp-kdb is-clipped has-text-left" role="img" aria-label="KubeDB Datastore Overview: four databases in cluster {{ $c.cluster }}; a new PostgreSQL cluster, orders-db, goes from Provisioning to Ready">
+                            <div class="hp-app__bar is-flex is-align-items-center pt-0 pr-14 pb-0 pl-14" aria-hidden="true">
+                                <span class="hp-window__dots is-flex"><i></i><i></i><i></i></span>
+                                <span class="hp-app__url mx-auto mt-0 mb-0 is-align-items-center pt-0 pr-12 pb-0 pl-12">{{ partial "home/icon.html" (dict "name" "shield" "size" 12) }} console.appscode.com / datastore</span>
+                                <span class="hp-app__barspacer"></span>
+                            </div>
+                            <div class="hp-kdb__body" aria-hidden="true">
+                                <aside class="hp-kdb__side is-flex-direction-column">
+                                    <div class="hp-kdb__brand is-flex is-align-items-center"><img src="{{ site.Data.products.appscode.logo.src }}" alt="" width="104" height="22"><span>DB</span></div>
+                                    <p class="hp-kdb__sect is-flex is-align-items-center is-justify-content-space-between mt-12 mr-8 mb-4 ml-8 is-uppercase">Datastore {{ partial "home/icon.html" (dict "name" "chevron-down" "size" 12) }}</p>
+                                    <ul>
+                                        <li class="is-active">{{ partial "home/icon.html" (dict "name" "home" "size" 15) }}Overview</li>
+                                        {{ range $c.engines }}<li><img src="{{ index $dbl . }}" alt="" width="16" height="16">{{ . }}</li>{{ end }}
+                                    </ul>
+                                </aside>
+                                <div class="hp-kdb__main is-flex is-flex-direction-column">
+                                    <div class="hp-kdb__top is-flex is-align-items-center is-justify-content-space-between">
+                                        <span class="hp-kdb__cluster is-inline-flex is-align-items-center pt-0 pr-10 pb-0 pl-10"><span class="hp-kdb__cloud">{{ partial "home/icon.html" (dict "name" "cloud" "size" 14) }}<i></i></span>{{ $c.cluster }}{{ partial "home/icon.html" (dict "name" "chevrons-up-down" "size" 14 "class" "hp-kdb__muted") }}</span>
+                                        <span class="hp-kdb__tools is-flex is-align-items-center">
+                                            <span class="hp-kdb__create is-inline-flex is-align-items-center pt-0 pr-11 pb-0 pl-11 mr-4">{{ partial "home/icon.html" (dict "name" "plus" "size" 14) }}Create</span>
+                                            <span class="hp-kdb__icon">{{ partial "home/icon.html" (dict "name" "terminal" "size" 15) }}</span>
+                                            <span class="hp-kdb__icon">{{ partial "home/icon.html" (dict "name" "bell" "size" 15) }}</span>
+                                            <span class="hp-kdb__icon">{{ partial "home/icon.html" (dict "name" "grid" "size" 15) }}</span>
+                                            <span class="hp-kdb__acct is-align-items-center ml-6 has-text-right"><span><b>{{ $c.account }}</b><small>{{ $c.account_sub }}</small></span><i>{{ substr $c.account 0 1 }}</i></span>
+                                        </span>
+                                    </div>
+                                    <div class="hp-kdb__content">
+                                        <div class="hp-kdb__hero is-flex is-align-items-center">
+                                            <span class="hp-kdb__heroicon">{{ partial "home/icon.html" (dict "name" "database" "size" 20) }}</span>
+                                            <span class="hp-kdb__herotext"><b>Datastore Overview</b><small>Every database in {{ $c.cluster }}, with its resources and state</small></span>
+                                            <span class="hp-kdb__primary is-align-items-center pt-0 pr-12 pb-0 pl-12">{{ partial "home/icon.html" (dict "name" "plus" "size" 14) }}Create database</span>
+                                        </div>
+                                        <div class="hp-kdb__stats">
+                                            <div class="hp-kdb__stat pt-10 pr-12 pb-10 pl-12"><span class="hp-kdb__label is-uppercase">Databases</span><span class="hp-kdb__badge">{{ partial "home/icon.html" (dict "name" "database" "size" 14) }}</span><span class="hp-kdb__num is-flex is-align-items-baseline"><b data-hp-swap data-t="3" data-a="4" data-r="4">4</b><small data-hp-swap data-t="3 types" data-a="4 types" data-r="4 types">4 types</small></span></div>
+                                            <div class="hp-kdb__stat pt-10 pr-12 pb-10 pl-12"><span class="hp-kdb__label is-uppercase">Ready</span><span class="hp-kdb__badge is-ok">{{ partial "home/icon.html" (dict "name" "circle-check" "size" 14) }}</span><span class="hp-kdb__num is-ok is-flex is-align-items-baseline"><b data-hp-swap data-t="3" data-a="3" data-r="4">4</b><small data-hp-swap data-t="of 3 · 100%" data-a="of 4 · 75%" data-r="of 4 · 100%">of 4 · 100%</small></span></div>
+                                            <div class="hp-kdb__stat pt-10 pr-12 pb-10 pl-12"><span class="hp-kdb__label is-uppercase">In progress</span><span class="hp-kdb__badge is-info">{{ partial "home/icon.html" (dict "name" "loader" "size" 14) }}</span><span class="hp-kdb__num is-info is-flex is-align-items-baseline"><b data-hp-swap data-t="0" data-a="1" data-r="0">0</b><small data-hp-swap data-t="none" data-a="Provisioning" data-r="none">none</small></span></div>
+                                            <div class="hp-kdb__stat pt-10 pr-12 pb-10 pl-12"><span class="hp-kdb__label is-uppercase">Attention</span><span class="hp-kdb__badge">{{ partial "home/icon.html" (dict "name" "alert" "size" 14) }}</span><span class="hp-kdb__num is-flex is-align-items-baseline"><b>0</b><small>none</small></span></div>
+                                        </div>
+                                        <div class="hp-kdb__table is-clipped">
+                                            <div class="hp-kdb__tablehead is-flex is-align-items-center pt-9 pr-14 pb-9 pl-14">
+                                                <span class="hp-kdb__heroicon hp-kdb__heroicon--sm">{{ partial "home/icon.html" (dict "name" "database" "size" 15) }}</span>
+                                                <span class="hp-kdb__tabletitle"><b>Databases <em data-hp-swap data-t="3" data-a="4" data-r="4">4</em></b><small>CPU, memory and storage show the request.</small></span>
+                                                <span class="hp-kdb__filters ml-auto">
+                                                    <span class="hp-kdb__input">{{ partial "home/icon.html" (dict "name" "search" "size" 13) }}Search databases</span>
+                                                    <span class="hp-kdb__select is-justify-content-space-between">All namespaces{{ partial "home/icon.html" (dict "name" "chevron-down" "size" 12) }}</span>
+                                                    <span class="hp-kdb__select is-justify-content-space-between">All types{{ partial "home/icon.html" (dict "name" "chevron-down" "size" 12) }}</span>
+                                                </span>
+                                            </div>
+                                            <div class="hp-kdb__row hp-kdb__row--head is-align-items-center has-text-weight-semibold">
+                                                <span>Database</span><span>Engine</span><span class="hp-kdb__n has-text-right">CPU</span><span class="hp-kdb__n has-text-right">Memory</span><span class="hp-kdb__n has-text-right">Storage</span><span>Status</span><span class="hp-kdb__n has-text-right">Age</span>
+                                            </div>
+                                            {{ range $c.rows }}
+                                            <div class="hp-kdb__row{{ if .new }} is-new{{ end }} is-align-items-center">
+                                                <span class="hp-kdb__db is-align-items-center"><span class="hp-kdb__dblogo"><img src="{{ index $dbl .engine }}" alt="" width="18" height="18"></span><span><b>{{ .name }}</b><small>{{ .namespace }}</small></span></span>
+                                                <span class="hp-kdb__eng"><span>{{ .label }} <code>{{ .version }}</code></span><small>{{ .mode }}</small></span>
+                                                <span class="hp-kdb__n has-text-right">{{ .cpu }}</span>
+                                                <span class="hp-kdb__n has-text-right">{{ .memory }}</span>
+                                                <span class="hp-kdb__n has-text-right">{{ .storage }}</span>
+                                                {{ if .new }}
+                                                <span class="hp-kdb__state"><span class="hp-badge hp-badge--ok is-inline-flex is-align-items-center"><span class="hp-dot is-inline-block"></span><span data-hp-swap data-a="Provisioning" data-r="Ready">Ready</span></span><small data-hp-swap data-a="0/3 ready" data-r="{{ .replicas }}">{{ .replicas }}</small></span>
+                                                <span class="hp-kdb__n has-text-right" data-hp-swap data-a="2s" data-r="{{ .age }}">{{ .age }}</span>
+                                                {{ else }}
+                                                <span class="hp-kdb__state"><span class="hp-badge hp-badge--ok is-inline-flex is-align-items-center"><span class="hp-dot is-inline-block"></span>Ready</span><small>{{ .replicas }}</small></span>
+                                                <span class="hp-kdb__n has-text-right">{{ .age }}</span>
+                                                {{ end }}
+                                            </div>
+                                            {{ end }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <figure class="hp-window hp-window--dark hp-term is-clipped" aria-label="Terminal applying a KubeDB PostgreSQL manifest and watching it become Ready">
+                        <div class="hp-window__bar is-flex is-align-items-center pt-0 pr-14 pb-0 pl-14">
+                            <span class="hp-window__dots is-flex" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="hp-window__title is-inline-flex is-align-items-center">{{ partial "home/icon.html" (dict "name" "terminal" "size" 12) }} kubectl — prod-eu-1</span>
+                        </div>
+<pre class="hp-code hp-term__body" data-hp-type><code><span class="ln"><span class="t-p">$</span> kubectl apply -f orders-db.yaml</span>
+<span class="ln" data-phase="a"><span class="t-o">postgres.kubedb.com/orders-db created</span></span>
+<span class="ln"><span class="t-p">$</span> kubectl get pg orders-db -n prod -w</span>
+<span class="ln"><span class="t-m">NAME        VERSION   STATUS         AGE</span></span>
+<span class="ln" data-wait="2200">orders-db   16.4      <span class="t-m">Provisioning</span>   2s</span>
+<span class="ln" data-phase="r">orders-db   16.4      <span class="t-ok">Ready</span>          94s</span></code></pre>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Hero End -->
+
+    <!-- Logo Marquee Start -->
+    <section class="hp-logos is-relative" aria-label="{{ $h.logos.title }}">
+        <div class="hp-container">
+            <p class="hp-logos__title is-flex is-align-items-center is-justify-content-center is-uppercase mb-32"><span>{{ $h.logos.title }}</span></p>
+        </div>
+        <div class="hp-marquee is-flex is-clipped">
+            <ul class="hp-marquee__track is-flex is-align-items-center pr-72" role="list">
+                {{ range $h.logos.items }}<li><img src="{{ .logo }}" alt="{{ .name }}" loading="lazy" height="30"></li>{{ end }}
+            </ul>
+            <ul class="hp-marquee__track is-flex is-align-items-center pr-72" role="list" aria-hidden="true">
+                {{ range $h.logos.items }}<li><img src="{{ .logo }}" alt="" loading="lazy" height="30"></li>{{ end }}
+            </ul>
+        </div>
+    </section>
+    <!-- Logo Marquee End -->
+
+    <div class="hp-rule" aria-hidden="true"></div>
+
+    <!-- Databases Start -->
+    {{ with $h.databases }}
+    <section class="hp-section" id="databases" aria-labelledby="hpDbTitle">
+        <div class="hp-container">
+            <header class="hp-head hp-head--split hp-reveal">
+                <div class="columns is-desktop is-variable is-8 is-align-items-flex-end">
+                <div class="column is-7 hp-head__col">
+                    <p class="hp-eyebrow is-inline-flex is-align-items-center"><span class="hp-eyebrow__num is-inline-flex is-align-items-center">01</span>{{ .eyebrow }}</p>
+                    <h2 class="hp-h2" id="hpDbTitle">{{ .title }}</h2>
+                </div>
+                <div class="column is-5 hp-head__col hp-head__aside pb-18">
+                    <p class="hp-sub">{{ .subtitle }}</p>
+                    <a class="hp-link is-inline-flex is-align-items-center has-text-weight-medium" href="{{ .cta_url }}">{{ .cta_text }} {{ $arrow }}</a>
+                </div>
+                </div>
+            </header>
+            <ul class="hp-dbgrid hp-reveal" role="list">
+                {{ range .items }}
+                <li class="hp-dbgrid__item is-relative is-flex">
+                    <span class="hp-dbgrid__logo"><img src="{{ .logo }}" alt="" width="28" height="28" loading="lazy"></span>
+                    <span class="hp-dbgrid__name">{{ .name }}</span>
+                </li>
+                {{ end }}
+                <li class="hp-dbgrid__item hp-dbgrid__item--more is-relative is-flex"><span>{{ .more }}</span></li>
+            </ul>
+        </div>
+    </section>
+    {{ end }}
+    <!-- Databases End -->
+
+    <div class="hp-rule" aria-hidden="true"></div>
+
+    <!-- Bento Features Start -->
+    {{ with $h.features }}
+    <section class="hp-section hp-section--tint" id="features" aria-labelledby="hpFeatTitle">
+        <div class="hp-container">
+            <header class="hp-head hp-head--center hp-reveal has-text-centered">
+                <p class="hp-eyebrow is-inline-flex is-align-items-center"><span class="hp-eyebrow__num is-inline-flex is-align-items-center">02</span>{{ .eyebrow }}</p>
+                <h2 class="hp-h2" id="hpFeatTitle">{{ .title }}</h2>
+                <p class="hp-sub">{{ .subtitle }}</p>
+            </header>
+            <div class="hp-bento">
+                {{ range .items }}
+                <article class="hp-card hp-bento__card hp-bento__card--{{ .key }} hp-reveal is-relative">
+                    <div class="hp-bento__visual is-flex is-flex-direction-column is-justify-content-center" aria-hidden="true">
+                        {{ if eq .key "backup" }}
+                        <div class="hp-viz-backup">
+                            <div class="hp-viz-backup__head is-flex is-justify-content-space-between mb-34"><span class="hp-label">Recovery window · 14 days</span><span class="hp-label hp-label--accent">WAL archiving on</span></div>
+                            <div class="hp-viz-backup__timeline">
+                                <span style="left:6%"></span><span style="left:20%"></span><span style="left:34%"></span><span style="left:48%"></span><span style="left:62%"></span><span style="left:76%"></span><span style="left:90%"></span>
+                                <i class="hp-viz-backup__cursor"><b>Restore to 14:32:07 UTC</b></i>
+                            </div>
+                            <ul role="list" class="hp-viz-rows">
+                                <li><span class="hp-dot hp-dot--ok is-inline-block"></span><code>orders-db-full-1201</code><span>4.2 GiB</span><span class="hp-ok">Succeeded</span></li>
+                                <li><span class="hp-dot hp-dot--ok is-inline-block"></span><code>orders-db-wal-archive</code><span>continuous</span><span class="hp-ok">Running</span></li>
+                                <li><span class="hp-dot hp-dot--ok is-inline-block"></span><code>orders-db-full-1130</code><span>4.1 GiB</span><span class="hp-ok">Succeeded</span></li>
+                            </ul>
+                        </div>
+                        {{ else if eq .key "ha" }}
+                        <div class="hp-viz-ha">
+                            <div class="hp-viz-ha__node hp-viz-ha__node--a"><span class="hp-label">pod-0</span><b>primary</b></div>
+                            <div class="hp-viz-ha__node hp-viz-ha__node--b"><span class="hp-label">pod-1</span><b>standby</b></div>
+                            <div class="hp-viz-ha__node hp-viz-ha__node--c"><span class="hp-label">pod-2</span><b>standby</b></div>
+                            <p class="hp-viz-ha__log has-text-centered mt-6"><code>cluster healthy · 3/3 ready</code></p>
+                        </div>
+                        {{ else if eq .key "upgrade" }}
+                        <div class="hp-viz-upgrade">
+                            <p class="hp-viz-upgrade__ver is-flex is-align-items-center"><code>16.4</code>{{ partial "home/icon.html" (dict "name" "arrow-right" "size" 16) }}<code class="is-new">17.2</code></p>
+                            <ul role="list">
+                                <li><code>pod-2</code><span class="hp-bar is-clipped"><i style="width:100%"></i></span><span class="hp-ok">done</span></li>
+                                <li><code>pod-1</code><span class="hp-bar is-clipped"><i style="width:100%"></i></span><span class="hp-ok">done</span></li>
+                                <li><code>pod-0</code><span class="hp-bar is-clipped"><i class="is-running"></i></span><span class="hp-muted">rolling</span></li>
+                            </ul>
+                        </div>
+                        {{ else if eq .key "security" }}
+<pre class="hp-code hp-code--light"><code><span class="t-k">tls</span>:
+  <span class="t-k">issuerRef</span>:
+    <span class="t-k">kind</span>: ClusterIssuer
+    <span class="t-k">name</span>: internal-ca
+<span class="t-k">authSecret</span>:
+  <span class="t-k">name</span>: vault-orders-db</code></pre>
+                        <ul class="hp-chips hp-chips--logo is-flex-wrap-wrap" role="list">{{ range slice "TLS" "KubeVault" "RBAC" }}<li>{{ partial "home/tech.html" (dict "name" . "size" 14) }}{{ . }}</li>{{ end }}</ul>
+                        {{ else if eq .key "observability" }}
+                        <div class="hp-viz-obs">
+                            <div class="hp-viz-obs__row is-flex is-justify-content-space-between is-align-items-baseline"><span class="hp-label">p99 latency</span><span class="hp-mono-num has-text-weight-medium">3.8 ms</span></div>
+                            <svg viewBox="0 0 200 56" preserveAspectRatio="none" class="hp-spark is-block">
+                                <path class="hp-spark__area" d="M0 40 L16 36 L32 38 L48 30 L64 34 L80 22 L96 28 L112 20 L128 26 L144 16 L160 22 L176 14 L200 18 L200 56 L0 56 Z"/>
+                                <path class="hp-spark__line" d="M0 40 L16 36 L32 38 L48 30 L64 34 L80 22 L96 28 L112 20 L128 26 L144 16 L160 22 L176 14 L200 18"/>
+                            </svg>
+                            <ul class="hp-chips hp-chips--logo is-flex-wrap-wrap" role="list">{{ range slice "Prometheus" "Grafana" }}<li>{{ partial "home/tech.html" (dict "name" . "size" 14) }}{{ . }}</li>{{ end }}</ul>
+                        </div>
+                        {{ else if eq .key "anywhere" }}
+                        <ul class="hp-platforms" role="list">
+                            {{ range .platforms }}<li>{{ partial "home/tech.html" (dict "name" . "size" 28) }}<span>{{ . }}</span></li>{{ end }}
+                        </ul>
+                        {{ end }}
+                    </div>
+                    <div class="hp-bento__copy">
+                        <p class="hp-bento__label">{{ partial "home/icon.html" (dict "name" .icon "size" 14) }}{{ .label }}</p>
+                        <h3 class="hp-h3 is-block">{{ .title }}</h3>
+                        <p>{{ .description }}</p>
+                    </div>
+                </article>
+                {{ end }}
+            </div>
+        </div>
+    </section>
+    {{ end }}
+    <!-- Bento Features End -->
+
+    <div class="hp-rule" aria-hidden="true"></div>
+
+    <!-- Product Family Start -->
+    {{ with $h.products }}
+    <section class="hp-section" id="products" aria-labelledby="hpProdTitle">
+        <div class="hp-container">
+            <header class="hp-head hp-head--split hp-reveal">
+                <div class="columns is-desktop is-variable is-8 is-align-items-flex-end">
+                <div class="column is-7 hp-head__col">
+                    <p class="hp-eyebrow is-inline-flex is-align-items-center"><span class="hp-eyebrow__num is-inline-flex is-align-items-center">03</span>{{ .eyebrow }}</p>
+                    <h2 class="hp-h2" id="hpProdTitle">{{ .title }}</h2>
+                </div>
+                <div class="column is-5 hp-head__col hp-head__aside pb-18">
+                    <p class="hp-sub">{{ .subtitle }}</p>
+                </div>
+                </div>
+            </header>
+            <div class="hp-products">
+                {{ range .items }}
+                <a class="hp-card hp-card--link hp-product hp-reveal{{ if .featured }} is-featured{{ end }} is-relative p-24" href="{{ .url }}">
+                    <span class="hp-product__top is-flex is-justify-content-space-between is-align-items-flex-start mb-18">
+                        <span class="hp-product__icon"><img src="{{ .icon }}" alt="" width="32" height="32" loading="lazy"></span>
+                        <span class="hp-product__go">{{ partial "home/icon.html" (dict "name" "arrow-up-right" "size" 16) }}</span>
+                    </span>
+                    <span class="hp-label">{{ .category }}</span>
+                    <span class="hp-product__name">{{ .name }}</span>
+                    <span class="hp-product__desc">{{ .description }}</span>
+                    <span class="hp-product__meta is-flex is-flex-wrap-wrap mt-18">{{ range .meta }}<span>{{ . }}</span>{{ end }}</span>
+                </a>
+                {{ end }}
+            </div>
+        </div>
+    </section>
+    {{ end }}
+    <!-- Product Family End -->
+
+    <div class="hp-rule" aria-hidden="true"></div>
+
+    <!-- How It Works Start -->
+    {{ with $h.how }}
+    {{ $v := default "v2026.11.15" $ver }}
+    <section class="hp-section hp-section--tint" id="how-it-works" aria-labelledby="hpHowTitle">
+        <div class="hp-container">
+            <header class="hp-head hp-head--split hp-reveal">
+                <div class="columns is-desktop is-variable is-8 is-align-items-flex-end">
+                <div class="column is-7 hp-head__col">
+                    <p class="hp-eyebrow is-inline-flex is-align-items-center"><span class="hp-eyebrow__num is-inline-flex is-align-items-center">04</span>{{ .eyebrow }}</p>
+                    <h2 class="hp-h2" id="hpHowTitle">{{ .title }}</h2>
+                </div>
+                <div class="column is-5 hp-head__col hp-head__aside pb-18">
+                    <p class="hp-sub">{{ .subtitle }}</p>
+                </div>
+                </div>
+            </header>
+            <div class="hp-how hp-reveal columns is-desktop is-variable is-6 is-align-items-flex-start" data-hp-tabs>
+                <div class="column is-5">
+                <div class="hp-how__steps" role="tablist" aria-label="Steps" aria-orientation="vertical">
+                    {{ range $i, $s := .steps }}
+                    <button class="hp-step is-relative is-flex has-text-left" type="button" role="tab" id="hpTab{{ $i }}" aria-controls="hpPanel{{ $i }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}" tabindex="{{ if eq $i 0 }}0{{ else }}-1{{ end }}">
+                        <span class="hp-step__num is-relative">{{ $s.label }}</span>
+                        <span>
+                            <span class="hp-step__title is-block">{{ $s.title }}</span>
+                            <span class="hp-step__desc is-block mt-4">{{ $s.description }}</span>
+                        </span>
+                    </button>
+                    {{ end }}
+                </div>
+                </div>
+                <div class="column is-7">
+                <div class="hp-window hp-window--dark hp-how__panelwrap is-clipped">
+                    <div class="hp-window__bar is-flex is-align-items-center pt-0 pr-14 pb-0 pl-14">
+                        <span class="hp-window__dots is-flex" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span class="hp-window__title is-inline-flex is-align-items-center" data-hp-file>{{ (index .steps 0).file }}</span>
+                        <button class="hp-copy" type="button" data-hp-copy aria-label="Copy code">
+                            <span class="hp-copy__idle">{{ partial "home/icon.html" (dict "name" "copy" "size" 13) }}Copy</span>
+                            <span class="hp-copy__done">{{ partial "home/icon.html" (dict "name" "check" "size" 13) }}Copied</span>
+                        </button>
+                    </div>
+                    <div class="hp-how__panel" role="tabpanel" id="hpPanel0" aria-labelledby="hpTab0" data-file="{{ (index .steps 0).file }}" tabindex="0">
+<pre class="hp-code"><code><span class="t-c"># Install KubeDB {{ $v }} with Helm</span>
+<span class="t-p">$</span> helm install kubedb oci://ghcr.io/appscode-charts/kubedb \
+    --version {{ $v }} \
+    --namespace kubedb --create-namespace \
+    --set-file global.license=./license.txt \
+    --wait --burst-limit=10000
+
+<span class="t-p">$</span> kubectl get pods -n kubedb
+<span class="t-m">NAME                                          READY   STATUS</span>
+kubedb-kubedb-provisioner-5c9d7b8f6-x2lqk     1/1     <span class="t-ok">Running</span>
+kubedb-kubedb-ops-manager-7f6b9c5d4-m8n4r     1/1     <span class="t-ok">Running</span>
+kubedb-kubedb-webhook-server-6d8f7c9b-p7k2z   1/1     <span class="t-ok">Running</span></code></pre>
+                    </div>
+                    <div class="hp-how__panel" role="tabpanel" id="hpPanel1" aria-labelledby="hpTab1" data-file="{{ (index .steps 1).file }}" tabindex="0" hidden>
+<pre class="hp-code"><code><span class="t-k">apiVersion</span>: kubedb.com/v1
+<span class="t-k">kind</span>: <span class="t-a">Postgres</span>
+<span class="t-k">metadata</span>:
+  <span class="t-k">name</span>: orders-db
+  <span class="t-k">namespace</span>: prod
+<span class="t-k">spec</span>:
+  <span class="t-k">version</span>: <span class="t-s">"16.4"</span>
+  <span class="t-k">replicas</span>: <span class="t-n">3</span>
+  <span class="t-k">standbyMode</span>: Hot
+  <span class="t-k">storageType</span>: Durable
+  <span class="t-k">storage</span>:
+    <span class="t-k">storageClassName</span>: fast-ssd
+    <span class="t-k">accessModes</span>: [ReadWriteOnce]
+    <span class="t-k">resources</span>:
+      <span class="t-k">requests</span>: { <span class="t-k">storage</span>: 100Gi }
+  <span class="t-k">deletionPolicy</span>: Halt</code></pre>
+                    </div>
+                    <div class="hp-how__panel" role="tabpanel" id="hpPanel2" aria-labelledby="hpTab2" data-file="{{ (index .steps 2).file }}" tabindex="0" hidden>
+<pre class="hp-code"><code><span class="t-k">apiVersion</span>: ops.kubedb.com/v1alpha1
+<span class="t-k">kind</span>: <span class="t-a">PostgresOpsRequest</span>
+<span class="t-k">metadata</span>:
+  <span class="t-k">name</span>: orders-db-upgrade
+  <span class="t-k">namespace</span>: prod
+<span class="t-k">spec</span>:
+  <span class="t-k">type</span>: UpdateVersion
+  <span class="t-k">databaseRef</span>:
+    <span class="t-k">name</span>: orders-db
+  <span class="t-k">updateVersion</span>:
+    <span class="t-k">targetVersion</span>: <span class="t-s">"17.2"</span>
+
+<span class="t-p">$</span> kubectl get pgops -n prod
+<span class="t-m">NAME                TYPE            STATUS       AGE</span>
+orders-db-upgrade   UpdateVersion   <span class="t-ok">Successful</span>   6m</code></pre>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {{ end }}
+    <!-- How It Works End -->
+
+    <div class="hp-rule" aria-hidden="true"></div>
+
+    <!-- Metrics Band Start -->
+    {{ with $h.metrics }}
+    <section class="hp-metrics" aria-label="{{ .title }}">
+        <div class="hp-container">
+            <ul class="hp-metrics__list hp-reveal is-clipped" role="list">
+                {{ range .items }}
+                <li>
+                    <span class="hp-metrics__value"{{ with .count }} data-hp-count="{{ . }}"{{ end }}{{ with .suffix }} data-suffix="{{ . }}"{{ end }}{{ with .decimals }} data-decimals="{{ . }}"{{ end }}>{{ .value }}</span>
+                    <span class="hp-metrics__label pt-14">{{ .label }}</span>
+                </li>
+                {{ end }}
+            </ul>
+        </div>
+    </section>
+    {{ end }}
+    <!-- Metrics Band End -->
+
+    <div class="hp-rule" aria-hidden="true"></div>
+
+    <!-- Customer Stories Start -->
+    {{ with $h.stories }}
+    <section class="hp-section" id="customers" aria-labelledby="hpStoryTitle">
+        <div class="hp-container">
+            <header class="hp-head hp-head--split hp-reveal">
+                <div class="columns is-desktop is-variable is-8 is-align-items-flex-end">
+                <div class="column is-7 hp-head__col">
+                    <p class="hp-eyebrow is-inline-flex is-align-items-center"><span class="hp-eyebrow__num is-inline-flex is-align-items-center">05</span>{{ .eyebrow }}</p>
+                    <h2 class="hp-h2" id="hpStoryTitle">{{ .title }}</h2>
+                </div>
+                <div class="column is-5 hp-head__col hp-head__aside pb-18">
+                    <p class="hp-sub">{{ .subtitle }}</p>
+                </div>
+                </div>
+            </header>
+            {{ with .featured }}
+            <article class="hp-card hp-story hp-reveal is-relative mb-16 is-clipped">
+                <div class="columns is-desktop is-variable is-8 is-vcentered">
+                <div class="column is-7">
+                <div class="hp-story__copy is-relative">
+                    <div class="hp-story__meta is-flex is-align-items-center">
+                        <span class="hp-wordmark">{{ .company }}</span>
+                        <span class="hp-story__sep" aria-hidden="true"></span>
+                        <span class="hp-label">{{ .industry }}</span>
+                    </div>
+                    <h3 class="hp-story__title">{{ .title }}</h3>
+                    <p>{{ .description }}</p>
+                    <div class="hp-story__foot is-flex is-flex-wrap-wrap is-align-items-center mt-6">
+                        <span class="hp-tag is-inline-flex is-align-items-center pt-7 pr-10 pb-7 pl-10">{{ .tag }}</span>
+                        <a class="hp-link is-inline-flex is-align-items-center has-text-weight-medium" href="{{ .cta_url }}">{{ .cta_text }} {{ $arrow }}</a>
+                    </div>
+                </div>
+                </div>
+                <div class="column is-5">
+                <ul class="hp-story__metrics is-relative is-clipped" role="list">
+                    {{ range .metrics }}
+                    <li><span class="hp-story__value">{{ .value }}</span><span class="hp-story__label">{{ .label }}</span></li>
+                    {{ end }}
+                </ul>
+                </div>
+                </div>
+            </article>
+            {{ end }}
+            <div class="hp-quotes">
+                {{ range .testimonials }}
+                <figure class="hp-card hp-quote hp-reveal is-relative is-flex-direction-column">
+                    {{ $co := .company }}{{ $logo := "" }}{{ range $h.logos.items }}{{ if eq .name $co }}{{ $logo = .logo }}{{ end }}{{ end }}
+                    <div class="hp-quote__brand is-flex is-align-items-center">{{ with $logo }}<img class="hp-quote__logo" src="{{ . }}" alt="{{ $co }}" loading="lazy">{{ else }}<span class="hp-wordmark">{{ $co }}</span>{{ end }}</div>
+                    <blockquote><p>{{ .quote }}</p></blockquote>
+                    <figcaption>
+                        <span>
+                            <span class="hp-quote__name is-block">{{ .name }}</span>
+                            <span class="hp-quote__role is-block">{{ .role }}, {{ .company }}</span>
+                        </span>
+                    </figcaption>
+                </figure>
+                {{ end }}
+            </div>
+        </div>
+    </section>
+    {{ end }}
+    <!-- Customer Stories End -->
+
+    <div class="hp-rule" aria-hidden="true"></div>
+
+    <!-- Services Start -->
+    {{ with $h.services }}
+    <section class="hp-section hp-section--tint" id="services" aria-labelledby="hpSvcTitle">
+        <div class="hp-container">
+            <header class="hp-head hp-head--split hp-reveal">
+                <div class="columns is-desktop is-variable is-8 is-align-items-flex-end">
+                <div class="column is-7 hp-head__col">
+                    <p class="hp-eyebrow is-inline-flex is-align-items-center"><span class="hp-eyebrow__num is-inline-flex is-align-items-center">06</span>{{ .eyebrow }}</p>
+                    <h2 class="hp-h2" id="hpSvcTitle">{{ .title }}</h2>
+                </div>
+                <div class="column is-5 hp-head__col hp-head__aside pb-18">
+                    <p class="hp-sub">{{ .subtitle }}</p>
+                    <ul class="hp-proof hp-proof--inline is-flex-wrap-wrap" role="list">{{ range .proof }}<li>{{ partial "home/icon.html" (dict "name" "check" "size" 14) }}{{ . }}</li>{{ end }}</ul>
+                    <a class="hp-btn hp-btn--primary is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ .cta_url }}">{{ .cta_text }} {{ $arrow }}</a>
+                </div>
+                </div>
+            </header>
+            <ul class="hp-services" role="list">
+                {{ range .items }}
+                <li class="hp-reveal">
+                    <a class="hp-card hp-card--link hp-service is-relative p-24" href="{{ .url }}">
+                        <span class="hp-service__top is-flex is-justify-content-space-between is-align-items-flex-start mb-16">
+                            <span class="hp-service__icon">{{ partial "home/icon.html" (dict "name" .icon "size" 20) }}</span>
+                            <span class="hp-product__go">{{ partial "home/icon.html" (dict "name" "arrow-up-right" "size" 16) }}</span>
+                        </span>
+                        <span class="hp-service__title">{{ .title }}</span>
+                        <span class="hp-service__desc">{{ .description }}</span>
+                        {{ with .stack }}<span class="hp-service__stack mt-18 pt-16">{{ range . }}<span title="{{ . }}">{{ partial "home/tech.html" (dict "name" . "size" 18) }}</span>{{ end }}</span>{{ end }}
+                    </a>
+                </li>
+                {{ end }}
+            </ul>
+        </div>
+    </section>
+    {{ end }}
+    <!-- Services End -->
+
+    <div class="hp-rule" aria-hidden="true"></div>
+
+    <!-- Open Source & Community Start -->
+    {{ with $h.community }}
+    <section class="hp-section" id="open-source" aria-labelledby="hpOssTitle">
+        <div class="hp-container hp-oss">
+            <div class="columns is-desktop is-variable is-8 is-align-items-flex-start">
+            <div class="column is-5">
+            <header class="hp-head hp-reveal">
+                <p class="hp-eyebrow is-inline-flex is-align-items-center"><span class="hp-eyebrow__num is-inline-flex is-align-items-center">07</span>{{ .eyebrow }}</p>
+                <h2 class="hp-h2" id="hpOssTitle">{{ .title }}</h2>
+                <p class="hp-sub">{{ .subtitle }}</p>
+                <ul class="hp-oss__links" role="list">
+                    {{ range .links }}
+                    <li><a class="hp-oss__link is-flex is-align-items-center has-text-weight-medium" href="{{ .url }}">{{ partial "home/icon.html" (dict "name" .icon "size" 16) }}<span>{{ .text }}</span>{{ partial "home/icon.html" (dict "name" "arrow-right" "size" 14 "class" "hp-oss__arrow") }}</a></li>
+                    {{ end }}
+                </ul>
+            </header>
+            </div>
+            <div class="column is-7">
+            <div class="hp-oss__side hp-reveal">
+                <ul class="hp-repos" role="list">
+                    {{ range .repos }}
+                    <li>
+                        <a class="hp-card hp-card--link hp-repo is-relative p-20" href="{{ .url }}">
+                            <span class="hp-repo__top is-flex is-justify-content-space-between is-align-items-center mb-16"><span class="hp-repo__logo">{{ partial "home/tech.html" (dict "name" .name "size" 26) }}</span><span class="hp-product__go">{{ partial "home/icon.html" (dict "name" "arrow-up-right" "size" 14) }}</span></span>
+                            <span class="hp-repo__name">github.com/<b>{{ .name }}</b></span>
+                            <span class="hp-repo__desc">{{ .description }}</span>
+                        </a>
+                    </li>
+                    {{ end }}
+                </ul>
+                <div class="hp-eco">
+                    <p class="hp-label">{{ .ecosystem_title }}</p>
+                    <ul class="hp-chips hp-chips--lg hp-chips--logo is-flex-wrap-wrap" role="list">
+                        {{ range .ecosystem }}<li>{{ partial "home/tech.html" (dict "name" . "size" 16) }}{{ . }}</li>{{ end }}
+                    </ul>
+                </div>
+            </div>
+            </div>
+            </div>
+        </div>
+    </section>
+    {{ end }}
+    <!-- Open Source & Community End -->
+
+    <!-- Final CTA Start -->
+    {{ with $h.final_cta }}
+    <section class="hp-final" aria-labelledby="hpFinalTitle">
+        <div class="hp-container">
+            <div class="hp-final__grid hp-reveal is-relative columns is-desktop is-variable is-8">
+                <div class="column is-6">
+                <div class="hp-final__main">
+                    <p class="hp-eyebrow is-inline-flex is-align-items-center">{{ .eyebrow }}</p>
+                    <h2 class="hp-final__title" id="hpFinalTitle">{{ .title }}{{ with .title_accent }} <span class="hp-final__accent">{{ . }}</span>{{ end }}</h2>
+                    <p class="hp-sub">{{ .subtitle }}</p>
+                    <div class="hp-actions is-flex is-flex-wrap-wrap">
+                        <a class="hp-btn hp-btn--primary hp-btn--lg is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ .cta_primary.url }}">{{ .cta_primary.text }} {{ $arrow }}</a>
+                        <a class="hp-btn hp-btn--secondary hp-btn--lg is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ .cta_secondary.url }}">{{ partial "home/icon.html" (dict "name" "calendar" "size" 16 "class" "hp-btn__lead") }}{{ .cta_secondary.text }}</a>
+                    </div>
+                </div>
+                </div>
+                <div class="column is-6">
+                <ol class="hp-final__paths" role="list">
+                    {{ $cmd := .command }}
+                    {{ range $i, $p := .paths }}
+                    <li class="hp-path">
+                        {{ if eq $p.kind "command" }}
+                        <div class="hp-path__body pt-24 pr-0 pb-24 pl-0">
+                            <span class="hp-path__label is-flex is-align-items-center is-uppercase"><b>{{ printf "%02d" (add $i 1) }}</b>{{ $p.label }}</span>
+                            <span class="hp-path__title is-flex is-align-items-center is-justify-content-space-between">{{ $p.title }}</span>
+                            <div class="hp-cmd is-flex is-align-items-center mt-4 mr-0 mb-4 ml-0">
+                                <span class="hp-cmd__prompt" aria-hidden="true">$</span>
+                                <code>{{ $cmd }}</code>
+                                <button class="hp-copy hp-copy--light is-justify-content-center" type="button" data-hp-copy-text="{{ $cmd }}" aria-label="Copy install command">
+                                    <span class="hp-copy__idle">{{ partial "home/icon.html" (dict "name" "copy" "size" 14) }}</span>
+                                    <span class="hp-copy__done">{{ partial "home/icon.html" (dict "name" "check" "size" 14) }}</span>
+                                </button>
+                            </div>
+                            <span class="hp-path__desc">{{ $p.description }}</span>
+                        </div>
+                        {{ else }}
+                        <a class="hp-path__body hp-path__link pt-24 pr-0 pb-24 pl-0" href="{{ $p.url }}">
+                            <span class="hp-path__label is-flex is-align-items-center is-uppercase"><b>{{ printf "%02d" (add $i 1) }}</b>{{ $p.label }}</span>
+                            <span class="hp-path__title is-flex is-align-items-center is-justify-content-space-between">{{ $p.title }} {{ partial "home/icon.html" (dict "name" "arrow-up-right" "size" 16 "class" "hp-path__arrow") }}</span>
+                            <span class="hp-path__desc">{{ $p.description }}</span>
+                        </a>
+                        {{ end }}
+                    </li>
+                    {{ end }}
+                </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+    {{ end }}
+    <!-- Final CTA End -->
+
+</main>
+
+{{ with resources.Get "/assets/js/home.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ .RelPermalink }}" defer></script>
+{{ end }}
 {{ end }}
 
-{{ define "cta-install" }}
-<section></section>
+{{/* ============================== Footer ============================== */}}
+{{ define "footer" }}
+{{ $f := site.Data.products.appscode.home.footer }}
+<footer class="hp-footer">
+    <div class="hp-container">
+        <div class="hp-footer__top pt-56">
+        <div class="columns is-desktop is-variable is-8">
+            <div class="column is-4">
+            <div class="hp-footer__brand">
+                <a href="/" aria-label="AppsCode home"><img src="{{ site.Data.products.appscode.logo.src }}" alt="AppsCode" width="132" height="28" loading="lazy"></a>
+                <p>{{ $f.tagline }}</p>
+                <ul class="hp-footer__contact" role="list">
+                    <li><a href="mailto:{{ site.Params.contact_email }}">{{ site.Params.contact_email }}</a></li>
+                    <li><a href="tel:{{ replaceRE `[^+0-9]` `` site.Params.contact_phone }}">{{ site.Params.contact_phone }}</a></li>
+                </ul>
+                {{ with $f.newsletter }}
+                <form class="hp-footer__news p-20" method="post" action="{{ .form_action }}" target="_blank" novalidate>
+                    <label class="hp-footer__newstitle" for="hpNewsEmail">{{ .title }}</label>
+                    <p>{{ .description }}</p>
+                    <input type="hidden" name="l" value="{{ .list_id }}">
+                    <div class="hp-footer__field is-flex">
+                        <input id="hpNewsEmail" name="email" type="email" autocomplete="email" placeholder="{{ .placeholder }}" required>
+                        <button class="hp-btn hp-btn--sm hp-footer__submit is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" type="submit">{{ .button }}</button>
+                    </div>
+                </form>
+                {{ end }}
+            </div>
+            </div>
+            <div class="column is-8">
+            <div class="hp-footer__cols columns is-mobile is-multiline is-variable is-3">
+                {{ range $f.columns }}
+                <nav class="column is-half-mobile is-one-third-tablet is-one-fifth-desktop" aria-label="{{ .title }}">
+                    <p class="hp-footer__coltitle is-uppercase mb-16">{{ .title }}</p>
+                    <ul role="list">
+                        {{ range .links }}<li><a href="{{ .url }}">{{ .text }}</a></li>{{ end }}
+                    </ul>
+                </nav>
+                {{ end }}
+            </div>
+            </div>
+        </div>
+        </div>
+        <div class="hp-footer__bottom is-flex is-flex-wrap-wrap is-align-items-center mt-48 pt-22">
+            <p>© {{ now.Year }} AppsCode Inc.</p>
+            <a class="hp-footer__status is-inline-flex is-align-items-center" href="{{ $f.status.url }}"><span class="hp-dot hp-dot--ok is-inline-block"></span>{{ $f.status.text }}</a>
+            <ul class="hp-footer__social p-0" role="list">
+                {{ range $f.social }}
+                <li><a href="{{ .url }}" aria-label="{{ .name }}">{{ partial "home/icon.html" (dict "name" .icon "size" 18) }}</a></li>
+                {{ end }}
+            </ul>
+        </div>
+    </div>
+</footer>
+{{ end }}
+
+{{/* Sections the base layout renders by default; the homepage provides its own.
+     The HTML comment matters: Go templates ignore whitespace-only overrides. */}}
+{{ define "testimonial" }}<!-- testimonials: see Customer Stories section -->{{ end }}
+{{ define "cta-install" }}<!-- call to action: see Final CTA section -->{{ end }}
+{{ define "cookie-warning" }}
+<!-- Cookie notice (homepage styling; same CookieBy=AppsCode cookie as components/cookie.html) -->
+<div class="hp-cookie pt-16 pr-18 pb-16 pl-18" id="hpCookie" role="region" aria-label="Cookie notice" hidden>
+    <p>We use cookies to improve your experience on our site, as described in our <a href="https://appscode.com/legal/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+    <div class="hp-cookie__actions is-flex is-justify-content-flex-end">
+        <button class="hp-btn hp-btn--secondary hp-btn--sm is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" type="button" data-hp-cookie="close">Close</button>
+        <button class="hp-btn hp-btn--primary hp-btn--sm is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" type="button" data-hp-cookie="accept">Accept</button>
+    </div>
+</div>
 {{ end }}

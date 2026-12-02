@@ -1,0 +1,13 @@
+{{/*
+  Real logo (or fallback icon) for a platform / tool name, looked up in
+  data/products/appscode/home.json → "tech". Renders nothing for unknown names.
+  Usage: {{ partial "home/tech.html" (dict "name" "Prometheus" "size" 16) }}
+*/}}
+{{- $size := default 16 .size -}}
+{{- with index site.Data.products.appscode.home.tech .name -}}
+    {{- if .logo -}}
+<img class="hp-tech" src="{{ .logo }}" alt="" width="{{ $size }}" height="{{ $size }}" loading="lazy" decoding="async">
+    {{- else if .icon -}}
+{{ partial "home/icon.html" (dict "name" .icon "size" $size "class" "hp-tech hp-tech--icon") }}
+    {{- end -}}
+{{- end -}}
