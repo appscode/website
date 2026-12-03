@@ -99,8 +99,8 @@
             </ul>
 
             <div class="hp-nav__actions is-align-items-center">
-                <a class="hp-btn hp-btn--secondary hp-btn--sm is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ $h.nav.demo.url }}">{{ $h.nav.demo.text }}</a>
-                <a class="hp-btn hp-btn--primary hp-btn--sm is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ $h.nav.sign_in.url }}">{{ $h.nav.sign_in.text }}</a>
+                <a class="hp-btn hp-btn--secondary hp-btn--sm is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ $h.nav.sign_in.url }}">{{ $h.nav.sign_in.text }}</a>
+                <a class="hp-btn hp-btn--primary hp-btn--sm is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ $h.nav.contact.url }}">{{ $h.nav.contact.text }}</a>
             </div>
 
             <button class="hp-nav__toggle ml-auto" type="button" aria-expanded="false" aria-controls="hpSheet" aria-label="Open menu" data-hp-sheet>
@@ -125,8 +125,8 @@
                     {{ range $h.nav.links }}<li><a href="{{ cond (and (strings.HasPrefix .url "#") (not $.IsHome)) (print "/" .url) .url }}">{{ .title }}</a></li>{{ end }}
                 </ul>
                 <div class="hp-sheet__ctas mt-20">
-                    <a class="hp-btn hp-btn--primary is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ $h.nav.sign_in.url }}">{{ $h.nav.sign_in.text }}</a>
-                    <a class="hp-btn hp-btn--secondary is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ $h.nav.demo.url }}">{{ $h.nav.demo.text }}</a>
+                    <a class="hp-btn hp-btn--primary is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ $h.nav.contact.url }}">{{ $h.nav.contact.text }}</a>
+                    <a class="hp-btn hp-btn--secondary is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ $h.nav.sign_in.url }}">{{ $h.nav.sign_in.text }}</a>
                 </div>
             </div>
         </div>
