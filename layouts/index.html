@@ -307,10 +307,10 @@
         </div>
         <div class="hp-marquee is-flex is-clipped">
             <ul class="hp-marquee__track is-flex is-align-items-center pr-72" role="list">
-                {{ range $h.logos.items }}<li>{{ partial "home/logo-img.html" (dict "src" .logo "h" 30 "alt" .name) }}</li>{{ end }}
+                {{ range $h.logos.items }}<li>{{ partial "home/logo-img.html" (dict "src" .logo "area" 2744 "min" 20 "max" 36 "alt" .name) }}</li>{{ end }}
             </ul>
             <ul class="hp-marquee__track is-flex is-align-items-center pr-72" role="list" aria-hidden="true">
-                {{ range $h.logos.items }}<li>{{ partial "home/logo-img.html" (dict "src" .logo "h" 30 "alt" "") }}</li>{{ end }}
+                {{ range $h.logos.items }}<li>{{ partial "home/logo-img.html" (dict "src" .logo "area" 2744 "min" 20 "max" 36 "alt" "") }}</li>{{ end }}
             </ul>
         </div>
     </section>
@@ -354,10 +354,16 @@
     {{ with $h.features }}
     <section class="hp-section hp-section--tint" id="features" aria-labelledby="hpFeatTitle">
         <div class="hp-container">
-            <header class="hp-head hp-head--center hp-reveal has-text-centered">
-                <p class="hp-eyebrow is-inline-flex is-align-items-center"><span class="hp-eyebrow__num is-inline-flex is-align-items-center">02</span>{{ .eyebrow }}</p>
-                <h2 class="hp-h2" id="hpFeatTitle">{{ .title }}</h2>
-                <p class="hp-sub">{{ .subtitle }}</p>
+            <header class="hp-head hp-head--split hp-reveal">
+                <div class="columns is-desktop is-variable is-8 is-align-items-flex-end">
+                <div class="column is-7 hp-head__col">
+                    <p class="hp-eyebrow is-inline-flex is-align-items-center"><span class="hp-eyebrow__num is-inline-flex is-align-items-center">02</span>{{ .eyebrow }}</p>
+                    <h2 class="hp-h2" id="hpFeatTitle">{{ .title }}</h2>
+                </div>
+                <div class="column is-5 hp-head__col hp-head__aside pb-18">
+                    <p class="hp-sub">{{ .subtitle }}</p>
+                </div>
+                </div>
             </header>
             <div class="hp-bento">
                 {{ range .items }}
@@ -693,7 +699,7 @@ orders-db-upgrade   UpdateVersion   <span class="t-ok">Successful</span>   6m</c
     <section class="hp-section" id="open-source" aria-labelledby="hpOssTitle">
         <div class="hp-container hp-oss">
             <div class="columns is-desktop is-variable is-8 is-align-items-flex-start">
-            <div class="column is-5">
+            <div class="column is-6">
             <header class="hp-head hp-reveal">
                 <p class="hp-eyebrow is-inline-flex is-align-items-center"><span class="hp-eyebrow__num is-inline-flex is-align-items-center">07</span>{{ .eyebrow }}</p>
                 <h2 class="hp-h2" id="hpOssTitle">{{ .title }}</h2>
@@ -705,7 +711,7 @@ orders-db-upgrade   UpdateVersion   <span class="t-ok">Successful</span>   6m</c
                 </ul>
             </header>
             </div>
-            <div class="column is-7">
+            <div class="column is-6">
             <div class="hp-oss__side hp-reveal">
                 <ul class="hp-repos" role="list">
                     {{ range .repos }}

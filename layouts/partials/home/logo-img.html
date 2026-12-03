@@ -1,19 +1,38 @@
 {{/*
-  Customer / brand logo shown at a fixed CSS height. Raster sources are resized
-  at build time to 2x that height and served as WebP, with width/height set so
-  the layout doesn't shift while they load. SVGs pass through unchanged.
-  Usage: {{ partial "home/logo-img.html" (dict "src" .logo "h" 30 "alt" .name "class" "x") }}
+  Customer / brand logo. Raster sources are resized at build time to 2x the shown
+  height and served as WebP; SVGs pass through. width/height are always set so the
+  layout doesn't shift while they load.
+
+  Height is either fixed ("h") or, with "area", picked so every logo covers about
+  the same area — wide wordmarks get shorter, compact marks taller — clamped to
+  "min"/"max". That keeps a row of mixed logos visually even.
+
+  Usage:
+    {{ partial "home/logo-img.html" (dict "src" .logo "h" 24 "alt" .name "class" "x") }}
+    {{ partial "home/logo-img.html" (dict "src" .logo "area" 2744 "min" 20 "max" 36 "alt" .name) }}
 */}}
 {{- $src := .src -}}
-{{- $h := default 30 .h -}}
-{{- $w := 0 -}}
-{{- if not (strings.HasSuffix (lower $src) ".svg") -}}
-    {{- with resources.Get $src -}}
-        {{- $img := . -}}
-        {{- if gt .Height (mul $h 2) -}}{{- $img = .Resize (printf "x%d webp q90" (mul $h 2)) -}}{{- end -}}
-        {{- $src = $img.RelPermalink -}}
-        {{- $w = math.Round (div (mul (float $img.Width) $h) $img.Height) -}}
+{{- $h := float (default 30 .h) -}}
+{{- $ratio := 0.0 -}}
+{{- $res := resources.Get $src -}}
+{{- $isSVG := strings.HasSuffix (lower $src) ".svg" -}}
+{{- with $res -}}
+    {{- if $isSVG -}}
+        {{- with findRESubmatch `viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)` .Content 1 -}}
+            {{- $m := index . 0 -}}
+            {{- $ratio = div (float (index $m 1)) (float (index $m 2)) -}}
+        {{- end -}}
+    {{- else -}}
+        {{- $ratio = div (float .Width) .Height -}}
     {{- end -}}
 {{- end -}}
-<img{{ with .class }} class="{{ . }}"{{ end }} src="{{ $src }}" alt="{{ .alt }}"{{ if $w }} width="{{ $w }}"{{ end }} height="{{ $h }}" loading="lazy" decoding="async">
+{{- if and $.area (gt $ratio 0) -}}
+    {{- $h = math.Sqrt (div (float $.area) $ratio) -}}
+    {{- $h = math.Max (float (default 16 $.min)) (math.Min (float (default 48 $.max)) $h) -}}
+{{- end -}}
+{{- $h = math.Round $h -}}
+{{- if and $res (not $isSVG) (gt $res.Height (mul $h 2)) -}}
+    {{- $src = ($res.Resize (printf "x%d webp q90" (int (mul $h 2)))).RelPermalink -}}
+{{- end -}}
+<img{{ with .class }} class="{{ . }}"{{ end }} src="{{ $src }}" alt="{{ .alt }}"{{ if gt $ratio 0 }} width="{{ math.Round (mul $h $ratio) }}"{{ end }} height="{{ $h }}" loading="lazy" decoding="async">
 {{- /* trim */ -}}
