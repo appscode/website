@@ -4,154 +4,68 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Promotional Message</title>
-  <!-- Preconnect to Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <!-- Load Roboto font asynchronously with font-display: swap -->
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-
-  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
-    html, body, p {
-      margin: 0;
-      padding: 0;
-      height: auto;
-      color: #fff;
-      font-family: "Roboto", sans-serif;
-      font-size: 14px;
+    /* Announcement bar shown above the site header (embedded as an iframe by
+       partials/home/header.html). Dark brand navy with light text, matching the
+       homepage's closing band. */
+    html, body { margin: 0; padding: 0; background: #0B1A21; }
+    .bar {
+      background: #0B1A21;
+      color: #C9D1D6;
+      font: 400 13.5px/1.5 "Inter", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      border-bottom: 1px solid #1E2A32;
     }
-    .is-hidden {
-      display: none;
+    .bar__inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 6px 12px; margin: 0 auto; padding: 9px 16px; max-width: 1200px;
+      text-align: center;
     }
-    .notification-wrapper {
-      background: linear-gradient(-100deg, #fb00ff, rgb(196, 183, 2) 32%, #fe4d5d 70%, #ff7900);
+    .bar__tag {
+      flex: none;
+      font: 500 11px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .04em;
+      color: #E4E8EB; padding: 4px 7px; border-radius: 2px;
+      background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16);
     }
-    .notification-wrapper .navbar-appscode.container {
-      padding: 0;
+    .bar__text a {
+      color: #FFFFFF; font-weight: 500;
+      text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .4);
+      text-underline-offset: 3px; transition: text-decoration-color .15s ease;
     }
-    @media (max-width: 1024px) {
-      .notification-wrapper .navbar-appscode.container {
-        padding: 0 16px;
-      }
+    .bar__text a:hover { text-decoration-color: #FFFFFF; }
+    .bar__text a:focus-visible { outline: 2px solid #3DDC84; outline-offset: 2px; border-radius: 2px; }
+    .bar__arrow { display: inline-block; margin-left: 4px; vertical-align: -2px; transition: transform .15s ease; }
+    .bar__text a:hover .bar__arrow { transform: translateX(2px); }
+    .is-hidden { display: none; }
+    /* Phones: keep the bar to two short lines. */
+    @media (max-width: 599px) {
+      .bar { font-size: 13px; }
+      .bar__inner { padding: 8px 16px; }
+      .bar__tag { display: none; }
     }
-
-    .notification-top {
-      display: flex;
-      align-items: center;
-      padding: 6px 0;
-      justify-content: center;
-      .text-underline {
-        text-decoration: underline;
-        color: #fff;
-        transition: 0.3s ease-in-out;
-        &:hover{
-          color: #ddd;
-        }
-      }
-    }
-    .notification-top a {
-      text-decoration: none;
-      transition: 0.3s ease-in-out;
-    }
-    .notification-top a .message {
-      color: #fff;
-      line-height: 170%;
-      transform: translateY(2px);
-    }
-    .notification-top a .message:hover {
-      color: #f2f2f2;
-    }
-    .notification-top .left-content {
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-    .notification-top .left-content p {
-      margin-bottom: 0;
-      line-height: 160%;
-    }
-    .notification-top .left-content .button {
-      background: #fff;
-      white-space: nowrap;
-      color: #1c1c1c;
-      font-size: 12px;
-      text-transform: uppercase;
-      font-weight: 600;
-      padding: 4px 8px;
-      text-decoration: none;
-      border-radius: 4px;
-      transition: 0.3s ease-in-out;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      border: 1px solid #fff;
-      cursor: pointer;
-    }
-    .notification-top .left-content .button span.icon {
-      font-weight: 500;
-    }
-    .notification-top .left-content .button:hover {
-      border: 1px solid #fff;
-      color: #00a651;
-      background: #fff;
-    }
-    .notification-top .left-content .button .icon {
-      width: 16px;
-      height: 16px;
-      display: flex;
-    }
-    /* navbar container spacing */
-    .navbar-appscode.container {
-      max-width: 1344px;
-      margin: 0 auto;
-    }
-    @media (min-width: 1601px) and (max-width: 1920px) {
-      .navbar-appscode.container {
-        max-width: 1344px;
-      }
-    }
-    @media (min-width: 1216px) and (max-width: 1440px) {
-      .navbar-appscode.container {
-        max-width: 1200px;
-      }
-    }
-   
-    @media (min-width: 1024px) and (max-width: 1215px) {
-      .navbar-appscode.container {
-        max-width: 960px !important;
-      }
-    }
-    
   </style>
 </head>
 <body>
-  <!-- "is-hidden" class for hide element. Also update header.html inner styles  -->
-  <div class="notification-wrapper" id="notificationWrapper">
-    <div class="navbar-appscode container">
-      <div class="notification-top">
-        <!-- https://calendly.com/appscode/kubecon-eu-2024?text_color=1c1c1c&primary_color=00a651 -->
-        <p class="left-content">
-          <span class="message">Sign up for our new <a href="https://groups.google.com/a/appscode.com/g/releases" target="_blank" class="text-underline">Google Groups</a> to stay updated on product release announcements!</span>
-          <!-- <button class="button">
-            <span>Schedule a Meeting</span>
-            <span class="icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M6.22 4.22a.75.75 0 0 1 1.06 0l3.25 3.25a.75.75 0 0 1 0 1.06l-3.25 3.25a.75.75 0 0 1-1.06-1.06L8.94 8L6.22 5.28a.75.75 0 0 1 0-1.06" clip-rule="evenodd"/>
-              </svg>
-            </span>
-          </button> -->
-        </p>
-      </div>
-    </div>
+  <!-- Add the "is-hidden" class to hide the bar; the header then collapses the iframe to 0px. -->
+  <div class="bar" id="notificationWrapper">
+    <p class="bar__inner">
+      <span class="bar__tag">New</span>
+      <span class="bar__text">Sign up for our new <a href="https://groups.google.com/a/appscode.com/g/releases" target="_blank" rel="noopener">Google Groups<svg class="bar__arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> to stay updated on product release announcements.</span>
+    </p>
   </div>
   <script>
-    var notificationWrapper = document.getElementById("notificationWrapper");
-    var parentWindow = window.parent;
-    // Send a message to the parent window
-    parentWindow.postMessage(notificationWrapper.scrollHeight);
-
- </script>
+    // Tell the page embedding this bar how tall it is, again whenever the text rewraps.
+    (function () {
+      var bar = document.getElementById("notificationWrapper");
+      function report() { window.parent.postMessage(bar.offsetHeight, "*"); }
+      report();
+      window.addEventListener("resize", report);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(report);
+    })();
+  </script>
 </body>
 </html>
