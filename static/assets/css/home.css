@@ -958,8 +958,19 @@ html:not(.hp-page) .hp-nav { position: relative; }
 .hp-footer__status:hover .hp-icon { transform: translate(1px, -1px); }
 /* Wide screens: inset the content from the rails; dividers still run rail to rail. */
 @media (min-width: 1280px) {
-    .hp-footer__news, .hp-footer__top, .hp-footer__bottom { padding-left: 32px; padding-right: 32px; }
+    html.hp-page .hp-footer__news, html.hp-page .hp-footer__top, html.hp-page .hp-footer__bottom { padding-left: 32px; padding-right: 32px; }
 }
+/* Inner pages have no page rails, so the footer drops its frame: content lines up with
+   the header, and the newsletter band (with its top and bottom lines) runs edge to edge. */
+@media (min-width: 1280px) {
+    html:not(.hp-page) .hp-footer::before { display: none; }
+    html:not(.hp-page) .hp-footer__news {
+        border-bottom: 0;
+        box-shadow: 0 0 0 100vmax var(--hp-bg), 0 1px 0 100vmax var(--hp-border), 0 -1px 0 100vmax var(--hp-border);
+        clip-path: inset(-1px -100vmax);
+    }
+}
+@media (max-width: 1279px) { html:not(.hp-page) .hp-footer__news { border-top: 1px solid var(--hp-border); } }
 
 /* ---------- Back-to-top (shared base layout): square and flat like the rest of the page.
    "html" in front outranks main.css, which loads later and draws a round green outline. */
