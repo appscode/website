@@ -6,28 +6,60 @@
         "description": "Run 25+ databases on any Kubernetes cluster",
         "url": "https://kubedb.com",
         "icon": "/assets/images/products/kubedb/kubedb-icon.svg",
-        "category": "Databases"
+        "category": "Databases",
+        "summary": "Provision, back up, fail over and upgrade production databases on Kubernetes with one consistent API.",
+        "features": [
+          "25+ engines: PostgreSQL, MySQL, MongoDB, Redis, Kafka and more",
+          "Backups, failover and TLS as declarative resources",
+          "Upgrades and scaling as reviewed OpsRequests"
+        ],
+        "docs": "https://kubedb.com/docs/latest/welcome/",
+        "pricing": "https://kubedb.com/pricing/"
       },
       {
         "title": "KubeStash",
         "description": "Backup and recovery for volumes, workloads and databases",
         "url": "https://kubestash.com",
         "icon": "/assets/images/products/kubestash/kubestash-icon.svg",
-        "category": "Backup & recovery"
+        "category": "Backup & recovery",
+        "summary": "Kubernetes-native backup and recovery for volumes, workloads and databases.",
+        "features": [
+          "Scheduled, encrypted and deduplicated backups",
+          "S3, GCS, Azure Blob and NFS storage",
+          "Point-in-time restore for supported databases"
+        ],
+        "docs": "https://kubestash.com/docs/latest/welcome/",
+        "pricing": "https://kubestash.com/pricing/"
       },
       {
         "title": "KubeVault",
         "description": "Operate HashiCorp Vault and OpenBao on Kubernetes",
         "url": "https://kubevault.com",
         "icon": "/assets/images/products/kubevault/kubevault-512x512.svg",
-        "category": "Secrets"
+        "category": "Secrets",
+        "summary": "Run HashiCorp Vault and OpenBao on Kubernetes, and hand out short-lived credentials.",
+        "features": [
+          "Vault and OpenBao deployed as operators",
+          "Dynamic database credentials for KubeDB",
+          "Auto-unseal with AWS, GCP or Azure KMS"
+        ],
+        "docs": "https://kubevault.com/docs/latest/welcome/",
+        "pricing": "https://kubevault.com/pricing/"
       },
       {
         "title": "Voyager Gateway",
         "description": "Envoy-based API and ingress gateway",
         "url": "https://voyagermesh.com",
         "icon": "/assets/images/products/voyager/voyager-512x512.svg",
-        "category": "Networking"
+        "category": "Networking",
+        "summary": "An Envoy-based gateway for HTTP and TCP traffic to your services and databases.",
+        "features": [
+          "Envoy data plane with L4 and L7 routing",
+          "Kubernetes Gateway API resources",
+          "Expose databases securely with TLS"
+        ],
+        "docs": "https://voyagermesh.com/docs/latest/welcome/",
+        "pricing": "https://voyagermesh.com/pricing/"
       }
     ],
     "products_secondary": [

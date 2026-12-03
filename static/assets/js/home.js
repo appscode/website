@@ -46,11 +46,55 @@
             setMega(megaBtn.getAttribute("aria-expanded") !== "true");
         });
         if (finePointer) {
-            item.addEventListener("mouseenter", function () { clearTimeout(hoverTimer); setMega(true); });
-            item.addEventListener("mouseleave", function () { hoverTimer = setTimeout(function () { setMega(false); }, 160); });
+            // Hover intent: a short delay before opening so a passing cursor doesn't pop the menu,
+            // and a slightly longer one before closing so diagonal moves into the panel work.
+            item.addEventListener("mouseenter", function () {
+                clearTimeout(hoverTimer);
+                hoverTimer = setTimeout(function () { setMega(true); }, megaBtn.getAttribute("aria-expanded") === "true" ? 0 : 110);
+            });
+            item.addEventListener("mouseleave", function () { clearTimeout(hoverTimer); hoverTimer = setTimeout(function () { setMega(false); }, 220); });
         }
+        // Keyboard: ArrowDown on the button opens the menu and moves into the product list.
+        megaBtn.addEventListener("keydown", function (e) {
+            if (e.key !== "ArrowDown") return;
+            e.preventDefault(); setMega(true);
+            var first = mega.querySelector("[data-hp-mega-item]"); if (first) first.focus();
+        });
         document.addEventListener("click", function (e) { if (!item.contains(e.target)) setMega(false); });
         item.addEventListener("focusout", function (e) { if (!item.contains(e.relatedTarget)) setMega(false); });
+    }
+
+    /* Mega menu preview: hovering or focusing a product shows its panel */
+    var megaItems = $all("[data-hp-mega-item]");
+    var megaPanels = $all("[data-hp-mega-panel]");
+    function showProduct(idx) {
+        megaItems.forEach(function (el) { el.classList.toggle("is-active", el.getAttribute("data-hp-mega-item") === idx); });
+        megaPanels.forEach(function (el) { el.hidden = el.getAttribute("data-hp-mega-panel") !== idx; });
+    }
+    megaItems.forEach(function (el, i) {
+        var idx = el.getAttribute("data-hp-mega-item");
+        el.addEventListener("mouseenter", function () { showProduct(idx); });
+        el.addEventListener("focus", function () { showProduct(idx); });
+        // Arrow keys move through the product list
+        el.addEventListener("keydown", function (e) {
+            var to = e.key === "ArrowDown" ? i + 1 : e.key === "ArrowUp" ? i - 1 : null;
+            if (to === null) return;
+            e.preventDefault();
+            if (to < 0) { megaBtn.focus(); return; }
+            if (megaItems[to]) megaItems[to].focus();
+        });
+    });
+
+    /* ---------- Nav: highlight the in-page section link while that section is on screen ---------- */
+    var spyLinks = $all('.hp-nav__links a[href^="#"]');
+    if (spyLinks.length && "IntersectionObserver" in window) {
+        var spyObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+                var link = document.querySelector('.hp-nav__links a[href="#' + en.target.id + '"]');
+                if (link) link.classList.toggle("is-here", en.isIntersecting);
+            });
+        }, { rootMargin: "-45% 0px -50% 0px" });
+        spyLinks.forEach(function (l) { var t = document.getElementById(l.getAttribute("href").slice(1)); if (t) spyObs.observe(t); });
     }
 
     /* ---------- Mobile sheet ---------- */
