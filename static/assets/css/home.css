@@ -150,7 +150,7 @@
    notice, so page-level rules are limited to the homepage (html.hp-page). */
 html.hp-page { scroll-padding-top: 88px; }
 html.hp-page, html.hp-page body {
-    background: var(--hp-bg);
+    background: var(--hp-surface); /* white: the page has always rendered white (main.css used to force it) */
     color: var(--hp-text);
     font-family: var(--hp-font-body);
     -webkit-font-smoothing: antialiased;
@@ -490,11 +490,13 @@ html:not(.hp-page) .hp-nav { position: relative; }
 /* Clip sideways only: the console's soft shadow may fall past the bottom edge
    instead of being cut off in a hard line above the logo strip. */
 .hp-hero { z-index: 3 !important; padding: clamp(48px, 5.5vw, 80px) 0 120px; isolation: isolate; overflow-x: clip; }
-/* Backdrop: neutral only. Flat white with a faint grey dot field that
+/* Backdrop: neutral only. White with a soft navy mist and a faint grey dot field that
    fades out around the headline — no colour, no shapes. */
 .hp-hero__bg {
     position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
-    background: var(--hp-surface); /* flat: the logo strip below sits on the same white, so no seam */
+    /* A faint brand-navy mist under the nav that fades out by the headline; the bottom
+       stays white, so the logo strip below joins without a seam. */
+    background: radial-gradient(70% 55% at 50% 0%, rgba(25, 61, 75, .09), transparent 70%), var(--hp-surface);
 }
 .hp-hero__dots {
     position: absolute; inset: 0;
