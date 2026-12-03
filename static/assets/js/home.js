@@ -19,17 +19,24 @@
 
     /* ---------- Header: scrolled state ---------- */
     var header = document.getElementById("hpHeader");
+    // The shared back-to-top button (base layout); main.js isn't loaded here.
+    var toTop = document.getElementById("goTop");
     var ticking = false;
     function onScroll() {
         if (ticking) return;
         ticking = true;
         requestAnimationFrame(function () {
             if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
+            if (toTop) toTop.classList.toggle("is-visible", window.scrollY > 600);
             ticking = false;
         });
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+    if (toTop) toTop.addEventListener("click", function () {
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    });
 
     /* ---------- Mega menu ---------- */
     var megaBtn = document.querySelector("[data-hp-mega]");

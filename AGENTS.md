@@ -31,6 +31,11 @@ make qa
 
 # Regenerate assets (pulls docs from hugo-tools, rewrites image paths)
 make assets
+
+# Regenerate static/assets/css/home-base.css (main.css trimmed to what the
+# homepage uses; the homepage loads it instead of main.css). Run after changing
+# layouts/index.html, layouts/partials/home/* or main.css.
+make home-css
 ```
 
 There are **no tests or lint commands**. `npm test` is a no-op placeholder. The CI pipeline (`.github/workflows/ci.yml`) only runs `make gen-prod` to verify the site builds. Always run `make gen` or `make gen-prod` after changes to confirm the build succeeds.

@@ -164,6 +164,9 @@ body { overflow-x: hidden; overflow-x: clip; }
 :where(.hp, .hp-header, .hp-footer) :is(h1, h2, h3, h4, p, ul, ol, figure, blockquote, pre) { margin: 0; padding: 0; }
 :where(.hp, .hp-header, .hp-footer) :is(ul, ol)[role="list"], .hp-app ul, .hp-app ol { list-style: none; margin: 0; padding: 0; }
 :where(.hp, .hp-header, .hp-footer) a { color: inherit; font-family: inherit; text-decoration: none; }
+/* main.css sets a { font-family: Roboto } and loads later; restate the inherit with
+   enough specificity so homepage links (and text inside them) stay in the page font. */
+.hp a, .hp-header a, .hp-footer a, .hp-cookie a { font-family: inherit; }
 :where(.hp, .hp-header, .hp-footer) img { display: block; max-width: 100%; }
 .hp-icon { display: inline-block; flex: none; vertical-align: middle; }
 .hp-container { position: relative; width: 100%; max-width: calc(var(--hp-max) + 2 * var(--hp-gutter)); margin: 0 auto; padding: 0 var(--hp-gutter); }
@@ -883,6 +886,8 @@ body { overflow-x: hidden; overflow-x: clip; }
 
 .hp-footer__top { padding: 48px 0 8px; }
 .hp-footer__brand { display: grid; gap: 16px; justify-items: start; }
+/* A touch narrower than is-4 so the four link columns fit their longest label on one line. */
+@media (min-width: 1024px) { .columns > .column.hp-footer__brandcol { flex: none; width: 28%; } }
 .hp-footer__brand img { height: 26px; width: auto; }
 .hp-footer__brand > p { max-width: 300px; font-size: 14.5px; line-height: 1.55; color: var(--hp-text-2); }
 .hp-footer__contact { display: grid; gap: 8px; }

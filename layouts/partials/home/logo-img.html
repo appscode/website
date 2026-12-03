@@ -1,0 +1,19 @@
+{{/*
+  Customer / brand logo shown at a fixed CSS height. Raster sources are resized
+  at build time to 2x that height and served as WebP, with width/height set so
+  the layout doesn't shift while they load. SVGs pass through unchanged.
+  Usage: {{ partial "home/logo-img.html" (dict "src" .logo "h" 30 "alt" .name "class" "x") }}
+*/}}
+{{- $src := .src -}}
+{{- $h := default 30 .h -}}
+{{- $w := 0 -}}
+{{- if not (strings.HasSuffix (lower $src) ".svg") -}}
+    {{- with resources.Get $src -}}
+        {{- $img := . -}}
+        {{- if gt .Height (mul $h 2) -}}{{- $img = .Resize (printf "x%d webp q90" (mul $h 2)) -}}{{- end -}}
+        {{- $src = $img.RelPermalink -}}
+        {{- $w = math.Round (div (mul (float $img.Width) $h) $img.Height) -}}
+    {{- end -}}
+{{- end -}}
+<img{{ with .class }} class="{{ . }}"{{ end }} src="{{ $src }}" alt="{{ .alt }}"{{ if $w }} width="{{ $w }}"{{ end }} height="{{ $h }}" loading="lazy" decoding="async">
+{{- /* trim */ -}}

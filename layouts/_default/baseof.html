@@ -68,7 +68,7 @@
 
   <!-- ========================  top to button start  ======================== -->
   <button class="go-to-top" id="goTop" aria-label="Go to top Button">
-    <i class="fa fa-angle-up" aria-hidden="true"></i>
+    {{ if .IsHome }}{{ partial "home/icon.html" (dict "name" "chevron-up" "size" 18) }}{{ else }}<i class="fa fa-angle-up" aria-hidden="true"></i>{{ end }}
   </button>
   <!-- top to button end -->
 

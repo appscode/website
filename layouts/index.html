@@ -13,6 +13,18 @@
     document.documentElement.classList.add("hp-js");
     setTimeout(function () { if (!window.__hpReady) document.documentElement.classList.remove("hp-js"); }, 2500);
 </script>
+{{- $sameAs := slice }}{{ range site.Data.products.appscode.home.footer.social }}{{ $sameAs = $sameAs | append .url }}{{ end }}
+{{- $org := dict
+    "@type" "Organization"
+    "@id" (print site.BaseURL "#organization")
+    "name" site.Data.products.appscode.fullname
+    "url" site.BaseURL
+    "logo" ("assets/images/products/appscode/appscode-1280x640.png" | absURL)
+    "sameAs" $sameAs
+    "contactPoint" (slice (dict "@type" "ContactPoint" "contactType" "customer support" "email" site.Params.contact_email "telephone" site.Params.contact_phone))
+}}
+{{- $web := dict "@type" "WebSite" "@id" (print site.BaseURL "#website") "name" "AppsCode" "url" site.BaseURL "publisher" (dict "@id" (print site.BaseURL "#organization")) }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice $org $web) | jsonify | safeJS }}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
@@ -295,10 +307,10 @@
         </div>
         <div class="hp-marquee is-flex is-clipped">
             <ul class="hp-marquee__track is-flex is-align-items-center pr-72" role="list">
-                {{ range $h.logos.items }}<li><img src="{{ .logo }}" alt="{{ .name }}" loading="lazy" height="30"></li>{{ end }}
+                {{ range $h.logos.items }}<li>{{ partial "home/logo-img.html" (dict "src" .logo "h" 30 "alt" .name) }}</li>{{ end }}
             </ul>
             <ul class="hp-marquee__track is-flex is-align-items-center pr-72" role="list" aria-hidden="true">
-                {{ range $h.logos.items }}<li><img src="{{ .logo }}" alt="" loading="lazy" height="30"></li>{{ end }}
+                {{ range $h.logos.items }}<li>{{ partial "home/logo-img.html" (dict "src" .logo "h" 30 "alt" "") }}</li>{{ end }}
             </ul>
         </div>
     </section>
@@ -619,7 +631,7 @@ orders-db-upgrade   UpdateVersion   <span class="t-ok">Successful</span>   6m</c
                 {{ range .testimonials }}
                 <figure class="hp-card hp-quote hp-reveal is-relative is-flex-direction-column">
                     {{ $co := .company }}{{ $logo := "" }}{{ range $h.logos.items }}{{ if eq .name $co }}{{ $logo = .logo }}{{ end }}{{ end }}
-                    <div class="hp-quote__brand is-flex is-align-items-center">{{ with $logo }}<img class="hp-quote__logo" src="{{ . }}" alt="{{ $co }}" loading="lazy">{{ else }}<span class="hp-wordmark">{{ $co }}</span>{{ end }}</div>
+                    <div class="hp-quote__brand is-flex is-align-items-center">{{ with $logo }}{{ partial "home/logo-img.html" (dict "src" . "h" 24 "alt" $co "class" "hp-quote__logo") }}{{ else }}<span class="hp-wordmark">{{ $co }}</span>{{ end }}</div>
                     <blockquote><p>{{ .quote }}</p></blockquote>
                     <figcaption>
                         <span>
@@ -804,8 +816,8 @@ orders-db-upgrade   UpdateVersion   <span class="t-ok">Successful</span>   6m</c
         {{ end }}
 
         <div class="hp-footer__top">
-        <div class="columns is-desktop is-variable is-8">
-            <div class="column is-4">
+        <div class="columns is-desktop is-variable is-6">
+            <div class="column is-4 hp-footer__brandcol">
                 <div class="hp-footer__brand">
                     <a href="/" aria-label="AppsCode home"><img src="{{ site.Data.products.appscode.logo.src }}" alt="AppsCode" width="132" height="28" loading="lazy"></a>
                     <p>{{ $f.tagline }}</p>
@@ -820,7 +832,7 @@ orders-db-upgrade   UpdateVersion   <span class="t-ok">Successful</span>   6m</c
                     </ul>
                 </div>
             </div>
-            <div class="column is-8">
+            <div class="column">
                 <div class="hp-footer__cols columns is-mobile is-multiline is-variable is-2">
                     {{ range $f.columns }}{{ if ne .title "Legal" }}
                     <nav class="column is-half-mobile is-half-tablet is-one-quarter-desktop" aria-label="{{ .title }}">
