@@ -20,23 +20,24 @@
 <!-- Google / Search Engine Tags -->
 <meta itemprop="name" content="{{ $p.fullname }}">
 <meta itemprop="description" content="{{ with .Params.description }}{{ . | plainify }}{{ else }}{{ $p.summary | plainify }}{{ end }}">
-<meta itemprop="image" content="{{ $.Site.BaseURL }}/assets/images/products/{{ $p.key }}/{{ $p.key }}-1280x640.png">
+<meta itemprop="image" content="{{ printf "assets/images/products/%s/%s-1280x640.png" $p.key $p.key | absURL }}">
 <!-- twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@{{ strings.TrimPrefix `https://twitter.com/` $p.socialLinks.twitter }}">
-<meta name="twitter:title" content="{{$p.fullname}}">
+<meta name="twitter:title" content="{{ .Title | plainify }} | {{ $p.fullname | plainify }}">
 <meta name="twitter:creator" content="@{{ strings.TrimPrefix `https://twitter.com/` $p.socialLinks.twitter }}">
 <meta name="twitter:description" content="{{ with .Params.description }}{{ . | plainify }}{{ else }}{{ $p.summary | plainify }}{{ end }}">
-<meta name="twitter:image:src"
-  content="{{ $.Site.BaseURL }}/assets/images/products/{{ $p.key }}/{{ $p.key }}-1280x640.png">
+<meta name="twitter:image" content="{{ printf "assets/images/products/%s/%s-1280x640.png" $p.key $p.key | absURL }}">
 <!-- facebook -->
-<meta property="og:url" content="{{ $.Site.BaseURL }}">
-<meta property="og:title" content="{{$p.fullname}}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:title" content="{{ .Title | plainify }} | {{ $p.fullname | plainify }}">
 <meta property="og:description" content="{{ with .Params.description }}{{ . | plainify }}{{ else }}{{ $p.summary | plainify }}{{ end }}">
 <meta property="og:site_name" content="{{ $p.fullname }}">
-<meta property="og:image"
-  content="{{ $.Site.BaseURL }}/assets/images/products/{{ $p.key }}/{{ $p.key }}-1280x640.png">
-<meta property="og:type" content="article">
+<meta property="og:image" content="{{ printf "assets/images/products/%s/%s-1280x640.png" $p.key $p.key | absURL }}">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+<link rel="canonical" href="{{ .Permalink }}">
 
 <!-- favicon -->
 <link rel="apple-touch-icon" sizes="57x57" href="/assets/images/products/{{ $p.key }}/icons/apple-icon-57x57.png">
@@ -54,5 +55,4 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/images/products/{{ $p.key }}/icons/favicon-96x96.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/products/{{ $p.key }}/icons/favicon-16x16.png">
 <link rel="manifest" href="/assets/images/products/{{ $p.key }}/icons/manifest.json">
-<link rel="stylesheet" href="/assets/css/hero-custom.css">
 

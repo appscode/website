@@ -2,6 +2,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
+{{- /* The homepage brings its own fonts, icons and styles (see layouts/index.html),
+       so it skips the legacy libraries below and loads a trimmed main.css. */ -}}
+{{ if not .IsHome }}
+<!-- Shared site header, footer and cookie notice (same files the homepage uses) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+{{ with resources.Get "/assets/css/home.css" | resources.Minify | resources.Fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+{{ end }}
+
 <!-- Load Roboto font asynchronously with font-display: swap -->
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
@@ -15,8 +24,17 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" media="print" onload="this.media='all'">
 
+{{ end }}
+
+{{ $homeBase := cond .IsHome (resources.Get "assets/css/home-base.css") nil }}
+{{ with $homeBase }}
+{{ with . | resources.Minify | resources.Fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+{{ end }}
+{{ else }}
 <!-- Load custom CSS asynchronously -->
 <link rel="stylesheet" href="/assets/sass/main.css">
+{{ end }}
 <!-- {{ with $style := resources.Get "/assets/sass/main.css" | resources.PostCSS | resources.Minify | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}" />
 {{ end }} -->

@@ -3,7 +3,7 @@
 {{ $currentBranch := (index (split .Params.menu_name "_") 2) }}
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"{{ if .IsHome }} class="hp-page"{{ end }}>
 <head>
   <!-- ======================== Analytics HTML ========================= -->
   {{ partial "head/analytics.html" . }}
@@ -37,13 +37,13 @@
 
   <!--========================== header area start ==========================-->
   {{ block "header" . }}
-    {{ partial "header/header.html" .  }}
+    {{ partial "home/header.html" . }}
   {{ end }}
   <!-- ========================== header area end ==========================-->
 
   <!--========================== cookies area start ==========================-->
   {{ block "cookie-warning" . }}
-    {{ partial "components/cookie.html" .  }}
+    {{ partial "home/cookie.html" . }}
   {{ end }}
   <!--========================== cookies area end ==========================-->
 
@@ -68,13 +68,13 @@
 
   <!-- ========================  top to button start  ======================== -->
   <button class="go-to-top" id="goTop" aria-label="Go to top Button">
-    <i class="fa fa-angle-up" aria-hidden="true"></i>
+    {{ if .IsHome }}{{ partial "home/icon.html" (dict "name" "chevron-up" "size" 18) }}{{ else }}<i class="fa fa-angle-up" aria-hidden="true"></i>{{ end }}
   </button>
   <!-- top to button end -->
 
   <!-- ======================== footer area start ========================  -->
   {{ block "footer" . }}
-    {{ partial "footer/footer.html" .  }}
+    {{ partial "home/footer.html" . }}
   {{ end }}
   <!-- footer area end -->
   

@@ -1,4 +1,7 @@
 <!-- Compressed and Minified Scripts -->
+{{- /* The homepage runs on home.js alone (nav, demo, back-to-top), so it skips
+       jQuery, the carousel/popup plugins and main.js. */ -}}
+{{ if not .IsHome }}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js" defer></script>
@@ -20,6 +23,11 @@
 
 {{ with $script := resources.Get "/assets/js/main.js" | resources.Minify | resources.Fingerprint }}
 <script src="{{ $script.RelPermalink }}" defer></script>
+{{ end }}
+<!-- Shared header (mega menu, mobile sheet, pinned state) and cookie notice -->
+{{ with resources.Get "/assets/js/home.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ .RelPermalink }}" defer></script>
+{{ end }}
 {{ end }}
 
 <!-- Start of HubSpot Embed Code -->

@@ -1,0 +1,1026 @@
+{
+  "nav": {
+    "products": [
+      {
+        "title": "KubeDB",
+        "description": "Run 25+ databases on any Kubernetes cluster",
+        "url": "https://kubedb.com",
+        "icon": "/assets/images/products/kubedb/kubedb-icon.svg",
+        "category": "Databases",
+        "summary": "Provision, back up, fail over and upgrade production databases on Kubernetes with one consistent API.",
+        "features": [
+          "25+ engines: PostgreSQL, MySQL, MongoDB, Redis, Kafka and more",
+          "Backups, failover and TLS as declarative resources",
+          "Upgrades and scaling as reviewed OpsRequests"
+        ],
+        "docs": "https://kubedb.com/docs/latest/welcome/",
+        "pricing": "https://kubedb.com/pricing/"
+      },
+      {
+        "title": "KubeStash",
+        "description": "Backup and recovery for volumes, workloads and databases",
+        "url": "https://kubestash.com",
+        "icon": "/assets/images/products/kubestash/kubestash-icon.svg",
+        "category": "Backup & recovery",
+        "summary": "Kubernetes-native backup and recovery for volumes, workloads and databases.",
+        "features": [
+          "Scheduled, encrypted and deduplicated backups",
+          "S3, GCS, Azure Blob and NFS storage",
+          "Point-in-time restore for supported databases"
+        ],
+        "docs": "https://kubestash.com/docs/latest/welcome/",
+        "pricing": "https://kubestash.com/pricing/"
+      },
+      {
+        "title": "KubeVault",
+        "description": "Operate HashiCorp Vault and OpenBao on Kubernetes",
+        "url": "https://kubevault.com",
+        "icon": "/assets/images/products/kubevault/kubevault-512x512.svg",
+        "category": "Secrets",
+        "summary": "Run HashiCorp Vault and OpenBao on Kubernetes, and hand out short-lived credentials.",
+        "features": [
+          "Vault and OpenBao deployed as operators",
+          "Dynamic database credentials for KubeDB",
+          "Auto-unseal with AWS, GCP or Azure KMS"
+        ],
+        "docs": "https://kubevault.com/docs/latest/welcome/",
+        "pricing": "https://kubevault.com/pricing/"
+      },
+      {
+        "title": "Voyager Gateway",
+        "description": "Envoy-based API and ingress gateway",
+        "url": "https://voyagermesh.com",
+        "icon": "/assets/images/products/voyager/voyager-512x512.svg",
+        "category": "Networking",
+        "summary": "An Envoy-based gateway for HTTP and TCP traffic to your services and databases.",
+        "features": [
+          "Envoy data plane with L4 and L7 routing",
+          "Kubernetes Gateway API resources",
+          "Expose databases securely with TLS"
+        ],
+        "docs": "https://voyagermesh.com/docs/latest/welcome/",
+        "pricing": "https://voyagermesh.com/pricing/"
+      }
+    ],
+    "products_secondary": [
+      {
+        "title": "ConfigSyncer",
+        "description": "Sync ConfigMaps and Secrets across clusters",
+        "url": "https://config-syncer.com"
+      },
+      {
+        "title": "Guard",
+        "description": "Webhook authentication for Kubernetes",
+        "url": "https://kubeguard.dev"
+      }
+    ],
+    "links": [
+      {
+        "title": "Services",
+        "url": "#services"
+      },
+      {
+        "title": "Docs",
+        "url": "https://appscode.com/docs/"
+      },
+      {
+        "title": "Pricing",
+        "url": "https://kubedb.com/pricing/"
+      },
+      {
+        "title": "Customers",
+        "url": "#customers"
+      },
+      {
+        "title": "Blog",
+        "url": "https://appscode.com/blog/"
+      }
+    ],
+    "sign_in": {
+      "text": "Sign in",
+      "url": "https://accounts.appscode.com/accounts/user/login"
+    },
+    "contact": {
+      "text": "Contact sales",
+      "url": "/contact/"
+    },
+    "primary": {
+      "text": "Get started free",
+      "url": "https://kubedb.com/docs/latest/setup/"
+    },
+    "mega_footer": {
+      "text": "Not sure where to start?",
+      "link_text": "Talk to an engineer",
+      "link_url": "/meet-expert/"
+    },
+    "resources": [
+      {
+        "title": "Documentation",
+        "url": "https://appscode.com/docs/",
+        "icon": "book-open"
+      },
+      {
+        "title": "Webinars",
+        "url": "/webinar/",
+        "icon": "activity"
+      },
+      {
+        "title": "Learn",
+        "url": "https://appscode.com/learn/",
+        "icon": "layers"
+      },
+      {
+        "title": "Support",
+        "url": "https://support.appscode.com",
+        "icon": "message-square"
+      }
+    ]
+  },
+  "hero": {
+    "eyebrow_prefix": "New",
+    "eyebrow_text": "25+ databases on Kubernetes",
+    "title": "Run any database on Kubernetes.",
+    "title_muted": "Production-ready from day one.",
+    "subtitle": "Automated provisioning, backups, failover and upgrades for 25+ databases — on any cloud, on-prem or air-gapped.",
+    "cta_primary": {
+      "text": "Get started free",
+      "url": "https://kubedb.com/docs/latest/setup/"
+    },
+    "cta_secondary": {
+      "text": "Book a demo",
+      "url": "/meet-expert/"
+    },
+    "note": "Free tier for development clusters. Enterprise support available.",
+    "platforms": [
+      "EKS",
+      "GKE",
+      "AKS",
+      "OpenShift",
+      "Rancher",
+      "Bare metal",
+      "Air-gapped"
+    ],
+    "platforms_title": "Runs on",
+    "console": {
+      "cluster": "prod-eu-1",
+      "account": "Acme Inc.",
+      "account_sub": "Platform team",
+      "engines": [
+        "Cassandra",
+        "ClickHouse",
+        "Elasticsearch",
+        "Kafka",
+        "MariaDB",
+        "MongoDB",
+        "MySQL",
+        "PostgreSQL",
+        "Redis"
+      ],
+      "rows": [
+        {
+          "name": "orders-db",
+          "namespace": "prod",
+          "engine": "PostgreSQL",
+          "label": "Postgres",
+          "version": "16.4",
+          "mode": "Cluster",
+          "cpu": "2",
+          "memory": "8Gi",
+          "storage": "100Gi",
+          "replicas": "3 replicas",
+          "age": "94s",
+          "new": true
+        },
+        {
+          "name": "payments",
+          "namespace": "prod",
+          "engine": "MySQL",
+          "label": "MySQL",
+          "version": "8.4.3",
+          "mode": "Group replication",
+          "cpu": "1.5",
+          "memory": "6Gi",
+          "storage": "80Gi",
+          "replicas": "3 replicas",
+          "age": "41d"
+        },
+        {
+          "name": "catalog",
+          "namespace": "prod",
+          "engine": "MongoDB",
+          "label": "MongoDB",
+          "version": "8.0.4",
+          "mode": "Replica set",
+          "cpu": "1.5",
+          "memory": "6Gi",
+          "storage": "120Gi",
+          "replicas": "3 replicas",
+          "age": "63d"
+        },
+        {
+          "name": "sessions",
+          "namespace": "prod",
+          "engine": "Redis",
+          "label": "Redis",
+          "version": "7.4.1",
+          "mode": "Cluster",
+          "cpu": "1",
+          "memory": "4Gi",
+          "storage": "20Gi",
+          "replicas": "6 replicas",
+          "age": "63d"
+        }
+      ]
+    }
+  },
+  "logos": {
+    "title": "Trusted by platform teams at",
+    "items": [
+      {
+        "name": "Nokia",
+        "logo": "/assets/images/customers/logos/nokia.png"
+      },
+      {
+        "name": "InterSystems",
+        "logo": "/assets/images/customers/intersystems/logo.png"
+      },
+      {
+        "name": "Orange",
+        "logo": "/assets/images/customers/logos/orange.png"
+      },
+      {
+        "name": "PriceHubble",
+        "logo": "/assets/images/customers/pricehubble/logo.svg"
+      },
+      {
+        "name": "Emerson",
+        "logo": "/assets/images/customers/logos/emerson.png"
+      },
+      {
+        "name": "Devolutions",
+        "logo": "/assets/images/customers/devolutions/DevolutionsBlue-MR.png"
+      },
+      {
+        "name": "Oak Ridge National Laboratory",
+        "logo": "/assets/images/customers/logos/oak-ridge.png"
+      },
+      {
+        "name": "Birdi",
+        "logo": "/assets/images/customers/birdi/BIRDI-Logo_Retina.png"
+      },
+      {
+        "name": "Bank al Etihad",
+        "logo": "/assets/images/customers/logos/bank-al-etihad.png"
+      },
+      {
+        "name": "Astarte",
+        "logo": "/assets/images/customers/astarte/astarte.png"
+      },
+      {
+        "name": "Enterprise Products Partners",
+        "logo": "/assets/images/customers/logos/enterprise-products-partners.png"
+      },
+      {
+        "name": "elpheria",
+        "logo": "/assets/images/customers/elpheria/logo.png"
+      },
+      {
+        "name": "Course Hero",
+        "logo": "/assets/images/customers/logos/course-hero.png"
+      }
+    ]
+  },
+  "databases": {
+    "eyebrow": "Databases",
+    "title": "25+ engines, one consistent API",
+    "subtitle": "Every engine is a Kubernetes custom resource. The same spec shape, the same day-2 operations and the same tooling — whether you run PostgreSQL or Kafka.",
+    "cta_text": "See all supported databases",
+    "cta_url": "https://kubedb.com/",
+    "items": [
+      {
+        "name": "PostgreSQL",
+        "logo": "/assets/images/databases/logos/postgresql.svg"
+      },
+      {
+        "name": "MySQL",
+        "logo": "/assets/images/databases/logos/mysql.svg"
+      },
+      {
+        "name": "MongoDB",
+        "logo": "/assets/images/databases/logos/mongodb.svg"
+      },
+      {
+        "name": "Redis",
+        "logo": "/assets/images/databases/logos/redis.svg"
+      },
+      {
+        "name": "Elasticsearch",
+        "logo": "/assets/images/databases/logos/elasticsearch.svg"
+      },
+      {
+        "name": "Kafka",
+        "logo": "/assets/images/databases/logos/kafkas.svg"
+      },
+      {
+        "name": "MariaDB",
+        "logo": "/assets/images/databases/logos/mariadbs.svg"
+      },
+      {
+        "name": "SQL Server",
+        "logo": "/assets/images/databases/logos/mssqlserver.svg"
+      },
+      {
+        "name": "Cassandra",
+        "logo": "/assets/home/logos/cassandra.webp"
+      },
+      {
+        "name": "ClickHouse",
+        "logo": "/assets/images/databases/logos/clickhouse.svg"
+      },
+      {
+        "name": "OpenSearch",
+        "logo": "/assets/images/databases/logos/opensearch.svg"
+      },
+      {
+        "name": "Valkey",
+        "logo": "/assets/images/databases/logos/valkey.svg"
+      },
+      {
+        "name": "RabbitMQ",
+        "logo": "/assets/images/databases/logos/rabbitmq.svg"
+      },
+      {
+        "name": "Percona XtraDB",
+        "logo": "/assets/images/databases/logos/perconaxtradbs.svg"
+      },
+      {
+        "name": "Oracle",
+        "logo": "/assets/images/databases/logos/oracle.svg"
+      },
+      {
+        "name": "Neo4j",
+        "logo": "/assets/images/databases/logos/neo4j.svg"
+      },
+      {
+        "name": "SingleStore",
+        "logo": "/assets/images/databases/logos/singlestore.svg"
+      },
+      {
+        "name": "Druid",
+        "logo": "/assets/images/databases/logos/druid.svg"
+      },
+      {
+        "name": "Solr",
+        "logo": "/assets/images/databases/logos/solr.svg"
+      },
+      {
+        "name": "FerretDB",
+        "logo": "/assets/images/databases/logos/ferretdb.svg"
+      },
+      {
+        "name": "Memcached",
+        "logo": "/assets/images/databases/logos/memcached.svg"
+      },
+      {
+        "name": "Hazelcast",
+        "logo": "/assets/images/databases/logos/hazelcasts.svg"
+      },
+      {
+        "name": "Ignite",
+        "logo": "/assets/images/databases/logos/ignites.svg"
+      },
+      {
+        "name": "ZooKeeper",
+        "logo": "/assets/home/logos/zookeeper.webp"
+      },
+      {
+        "name": "Aerospike",
+        "logo": "/assets/images/databases/logos/aerospikes.svg"
+      },
+      {
+        "name": "PgBouncer",
+        "logo": "/assets/images/databases/logos/pgbouncer.svg"
+      },
+      {
+        "name": "Pgpool",
+        "logo": "/assets/home/logos/pgpool.webp"
+      }
+    ],
+    "more": "Also Milvus, Qdrant, Weaviate, Db2, SAP HANA, DocumentDB and ProxySQL"
+  },
+  "features": {
+    "eyebrow": "Day-2 operations",
+    "title": "The work your DBAs do at 3 a.m., automated",
+    "subtitle": "KubeDB encodes backup, failover, upgrades, scaling, TLS and monitoring as declarative operations. You describe the outcome; the operator carries it out and reports status on the resource.",
+    "items": [
+      {
+        "key": "backup",
+        "title": "Automated backup & point-in-time recovery",
+        "description": "Scheduled, encrypted and deduplicated backups to S3, GCS, Azure Blob or NFS through KubeStash. Point-in-time recovery for PostgreSQL, MySQL, MariaDB, MongoDB and SQL Server.",
+        "icon": "history",
+        "label": "Backup"
+      },
+      {
+        "key": "ha",
+        "title": "High availability & auto-failover",
+        "description": "Replicated clusters with automatic leader election. When a primary fails, a standby is promoted and clients reconnect through the same service.",
+        "icon": "git-branch",
+        "label": "Availability"
+      },
+      {
+        "key": "upgrade",
+        "title": "Zero-downtime upgrades & scaling",
+        "description": "Change versions, add replicas or expand volumes with an OpsRequest. Rolling updates keep the cluster serving.",
+        "icon": "refresh",
+        "label": "Lifecycle"
+      },
+      {
+        "key": "security",
+        "title": "Security by default",
+        "description": "TLS via cert-manager, credentials from KubeVault, and Kubernetes RBAC on every resource.",
+        "icon": "shield",
+        "label": "Security"
+      },
+      {
+        "key": "observability",
+        "title": "Observability built in",
+        "description": "Prometheus exporters and Grafana dashboards for every engine, wired up with one field.",
+        "icon": "activity",
+        "label": "Observability"
+      },
+      {
+        "key": "anywhere",
+        "title": "Run anywhere",
+        "description": "The same manifests on managed Kubernetes, bare metal and fully air-gapped clusters, with images mirrored to your own registry.",
+        "icon": "globe",
+        "label": "Portability"
+      }
+    ]
+  },
+  "products": {
+    "eyebrow": "Product family",
+    "title": "One operator model for your whole data layer",
+    "subtitle": "Each product is a Kubernetes operator with its own CRDs. Use one, or combine them — they are built to work together.",
+    "items": [
+      {
+        "name": "KubeDB",
+        "category": "Databases",
+        "description": "Provision and operate 25+ production databases with a single, consistent API.",
+        "url": "https://kubedb.com",
+        "icon": "/assets/images/products/kubedb/kubedb-icon.svg",
+        "featured": true,
+        "meta": [
+          "25+ engines",
+          "PITR",
+          "Autoscaling"
+        ],
+        "github": "https://github.com/kubedb"
+      },
+      {
+        "name": "KubeStash",
+        "category": "Backup & recovery",
+        "description": "Declarative backup and restore for volumes, workloads and databases across clusters.",
+        "url": "https://kubestash.com",
+        "icon": "/assets/images/products/kubestash/kubestash-icon.svg",
+        "meta": [
+          "S3",
+          "GCS",
+          "Azure",
+          "NFS"
+        ],
+        "github": "https://github.com/kubestash"
+      },
+      {
+        "name": "KubeVault",
+        "category": "Secrets",
+        "description": "Deploy, unseal and manage HashiCorp Vault and OpenBao, with dynamic database credentials.",
+        "url": "https://kubevault.com",
+        "icon": "/assets/images/products/kubevault/kubevault-512x512.svg",
+        "meta": [
+          "Vault",
+          "OpenBao",
+          "PKI"
+        ],
+        "github": "https://github.com/kubevault"
+      },
+      {
+        "name": "Voyager Gateway",
+        "category": "Networking",
+        "description": "An Envoy-based gateway for L4 and L7 traffic to your services and databases.",
+        "url": "https://voyagermesh.com",
+        "icon": "/assets/images/products/voyager/voyager-512x512.svg",
+        "meta": [
+          "Envoy",
+          "L4 · L7",
+          "Gateway API"
+        ],
+        "github": "https://github.com/voyagermesh"
+      }
+    ]
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "From empty cluster to running database in three steps",
+    "subtitle": "No new control plane to learn. KubeDB uses the Kubernetes API you already operate.",
+    "steps": [
+      {
+        "label": "01",
+        "title": "Install the operator",
+        "description": "One Helm chart installs KubeDB and its custom resources. Works offline from a private registry.",
+        "file": "terminal"
+      },
+      {
+        "label": "02",
+        "title": "Apply a manifest",
+        "description": "Declare the engine, version, replicas and storage. Commit it to Git like any other workload.",
+        "file": "orders-db.yaml"
+      },
+      {
+        "label": "03",
+        "title": "Operate with confidence",
+        "description": "Upgrades, scaling and restores are OpsRequests — reviewed, audited and rolled out by the operator.",
+        "file": "upgrade.yaml"
+      }
+    ]
+  },
+  "metrics": {
+    "title": "Running in production, at scale",
+    "items": [
+      {
+        "value": "10K+",
+        "label": "Database deployments",
+        "count": 10,
+        "suffix": "K+",
+        "decimals": 0
+      },
+      {
+        "value": "100+",
+        "label": "Enterprise customers",
+        "count": 100,
+        "suffix": "+",
+        "decimals": 0
+      }
+    ],
+    "subtitle": "Figures from AppsCode's production customer base."
+  },
+  "stories": {
+    "eyebrow": "Customers",
+    "title": "Teams that moved their databases to Kubernetes, and stayed",
+    "subtitle": "Measured outcomes from production deployments.",
+    "cta_text": "Read all case studies",
+    "cta_url": "https://kubedb.com/case-studies/",
+    "featured": {
+      "company": "DEDICATTED",
+      "industry": "IT service provider",
+      "tag": "MongoDB Atlas → KubeDB",
+      "title": "Migrated from MongoDB Atlas to self-managed MongoDB on Kubernetes — with zero downtime.",
+      "description": "DEDICATTED runs production MongoDB on Hetzner Cloud Kubernetes with KubeDB: three replicas, daily automated backups and Prometheus monitoring, with full control over where its data lives.",
+      "metrics": [
+        {
+          "value": "10x",
+          "label": "Lower yearly database costs"
+        },
+        {
+          "value": "50%",
+          "label": "Faster request latency"
+        },
+        {
+          "value": "0",
+          "label": "Minutes of migration downtime"
+        }
+      ],
+      "cta_text": "Read the case study",
+      "cta_url": "https://kubedb.com/case-studies/dedicatted/"
+    },
+    "testimonials": [
+      {
+        "quote": "We needed the best-prepared, most-proficient database operator consulting in the industry. Given AppsCode's pedigree of building database operators, the decision was easy.",
+        "name": "Luca Ravazzolo",
+        "role": "Product Manager",
+        "company": "InterSystems"
+      },
+      {
+        "quote": "Voyager is the easiest way to use the fast and reliable HAProxy as our ingress controller. At PriceHubble, it is the corner-stone of our blue/green deployments.",
+        "name": "Manuel Ramírez López",
+        "role": "DevOps Engineer",
+        "company": "PriceHubble"
+      },
+      {
+        "quote": "One of our TCP services, Wayk Now, is able to withstand thousands of persistent connections very smoothly at the same time.",
+        "name": "Richer Larivière",
+        "role": "DevOps Specialist",
+        "company": "Devolutions"
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "Services",
+    "title": "Need hands-on help? Our engineers can run it for you.",
+    "subtitle": "The team that builds the operators also designs, migrates and operates production platforms.",
+    "cta_text": "Talk to an expert",
+    "cta_url": "/meet-expert/",
+    "items": [
+      {
+        "title": "Managed Kubernetes",
+        "description": "EKS, GKE, AKS, OpenShift and bare metal clusters, built and run to your standards.",
+        "url": "/services/kubernetes-consulting-services",
+        "icon": "server",
+        "stack": [
+          "EKS",
+          "GKE",
+          "AKS",
+          "OpenShift"
+        ]
+      },
+      {
+        "title": "Managed Databases",
+        "description": "We operate your KubeDB fleet: capacity, upgrades, backups and incident response.",
+        "url": "/services/managed-databases-services",
+        "icon": "database",
+        "stack": [
+          "PostgreSQL",
+          "MySQL",
+          "MongoDB",
+          "Redis"
+        ]
+      },
+      {
+        "title": "Platform Engineering",
+        "description": "Internal developer platforms with GitOps, Backstage and golden paths.",
+        "url": "/services/platform-engineering-services",
+        "icon": "layers",
+        "stack": [
+          "Argo CD",
+          "Flux",
+          "Helm"
+        ]
+      },
+      {
+        "title": "Site Reliability Engineering",
+        "description": "SLOs, on-call, observability and post-incident reviews, delivered as a service.",
+        "url": "/services/site-reliability-engineering-consulting-services",
+        "icon": "activity",
+        "stack": [
+          "Prometheus",
+          "Grafana",
+          "Kubernetes"
+        ]
+      }
+    ],
+    "proof": [
+      "24/7 coverage",
+      "99.9% uptime SLA",
+      "Engineers who build the operators"
+    ]
+  },
+  "community": {
+    "eyebrow": "Open source & community",
+    "title": "Built in the open, on Kubernetes standards",
+    "subtitle": "Every operator is developed in the open and plugs into the tools your platform already runs.",
+    "ecosystem_title": "Works with",
+    "ecosystem": [
+      "Helm",
+      "Prometheus",
+      "Grafana",
+      "Argo CD",
+      "Flux",
+      "cert-manager",
+      "Vault",
+      "OpenShift"
+    ],
+    "channels": [
+      {
+        "title": "Documentation",
+        "description": "Install guides, concepts and API reference for every operator.",
+        "url": "https://appscode.com/docs/",
+        "display": "appscode.com/docs",
+        "icon": "book-open"
+      },
+      {
+        "title": "GitHub",
+        "description": "Source, issues and releases. File a bug or send a pull request.",
+        "url": "https://github.com/appscode",
+        "display": "github.com/appscode",
+        "icon": "github"
+      },
+      {
+        "title": "Slack",
+        "description": "Ask questions and talk to the engineers who build the operators.",
+        "url": "https://slack.appscode.com",
+        "display": "slack.appscode.com",
+        "icon": "slack"
+      },
+      {
+        "title": "Webinars",
+        "description": "Live walkthroughs and recordings on running data on Kubernetes.",
+        "url": "/webinar/",
+        "display": "appscode.com/webinar",
+        "icon": "calendar"
+      }
+    ]
+  },
+  "final_cta": {
+    "title": "Ship databases on Kubernetes",
+    "title_accent": "with confidence.",
+    "subtitle": "Start with the free tier on your own cluster, or talk to an engineer about your production rollout.",
+    "cta_primary": {
+      "text": "Get started free",
+      "url": "https://kubedb.com/docs/latest/setup/"
+    },
+    "cta_secondary": {
+      "text": "Book a demo",
+      "url": "/meet-expert/"
+    },
+    "eyebrow": "Get started",
+    "command": "helm install kubedb oci://ghcr.io/appscode-charts/kubedb --namespace kubedb --create-namespace",
+    "paths": [
+      {
+        "kind": "command",
+        "label": "Self-serve",
+        "title": "Install with Helm",
+        "description": "Free tier for development clusters."
+      },
+      {
+        "label": "Enterprise",
+        "title": "Talk to an engineer",
+        "description": "Architecture review, migration plan and pricing for production.",
+        "url": "/meet-expert/",
+        "icon": "message-square"
+      },
+      {
+        "label": "Docs",
+        "title": "Read the setup guide",
+        "description": "Step-by-step install for any cluster, online or air-gapped.",
+        "url": "https://kubedb.com/docs/latest/setup/",
+        "icon": "book-open"
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Production-grade Kubernetes operators and the engineers who build them.",
+    "columns": [
+      {
+        "title": "Products",
+        "links": [
+          {
+            "text": "KubeDB",
+            "url": "https://kubedb.com"
+          },
+          {
+            "text": "KubeStash",
+            "url": "https://kubestash.com"
+          },
+          {
+            "text": "KubeVault",
+            "url": "https://kubevault.com"
+          },
+          {
+            "text": "Voyager Gateway",
+            "url": "https://voyagermesh.com"
+          },
+          {
+            "text": "ConfigSyncer",
+            "url": "https://config-syncer.com"
+          },
+          {
+            "text": "Guard",
+            "url": "https://kubeguard.dev"
+          }
+        ]
+      },
+      {
+        "title": "Services",
+        "links": [
+          {
+            "text": "Managed Kubernetes",
+            "url": "/services/kubernetes-consulting-services"
+          },
+          {
+            "text": "Managed Databases",
+            "url": "/services/managed-databases-services"
+          },
+          {
+            "text": "Platform Engineering",
+            "url": "/services/platform-engineering-services"
+          },
+          {
+            "text": "SRE",
+            "url": "/services/site-reliability-engineering-consulting-services"
+          },
+          {
+            "text": "Cloud Modernization",
+            "url": "/services/monolith-to-microservices"
+          },
+          {
+            "text": "Observability & DevSecOps",
+            "url": "/services/observability-consulting-services-and-support"
+          }
+        ]
+      },
+      {
+        "title": "Resources",
+        "links": [
+          {
+            "text": "Documentation",
+            "url": "https://appscode.com/docs/"
+          },
+          {
+            "text": "Blog",
+            "url": "https://appscode.com/blog/"
+          },
+          {
+            "text": "Learn",
+            "url": "https://appscode.com/learn/"
+          },
+          {
+            "text": "Webinars",
+            "url": "/webinar/"
+          },
+          {
+            "text": "Support",
+            "url": "https://support.appscode.com"
+          }
+        ]
+      },
+      {
+        "title": "Company",
+        "links": [
+          {
+            "text": "About",
+            "url": "/about/"
+          },
+          {
+            "text": "Pricing",
+            "url": "https://kubedb.com/pricing/"
+          },
+          {
+            "text": "Partners",
+            "url": "/partner/"
+          },
+          {
+            "text": "Training",
+            "url": "/training/"
+          },
+          {
+            "text": "Contact",
+            "url": "/contact/"
+          }
+        ]
+      },
+      {
+        "title": "Legal",
+        "links": [
+          {
+            "text": "Terms of service",
+            "url": "/legal/tos/"
+          },
+          {
+            "text": "Privacy policy",
+            "url": "/legal/privacy-policy/"
+          },
+          {
+            "text": "Security",
+            "url": "/legal/security/"
+          },
+          {
+            "text": "SLA",
+            "url": "/legal/sla/"
+          }
+        ]
+      }
+    ],
+    "newsletter": {
+      "title": "Subscribe to release notes",
+      "description": "New engines, releases and operator guides, once a month.",
+      "cta_text": "Subscribe on the blog",
+      "cta_url": "https://appscode.com/blog/",
+      "form_action": "https://listmonk.appscode.com/subscription/form",
+      "list_id": "d6a7b3b4-15ec-419e-beaf-a503d0bc1b41",
+      "placeholder": "Work email",
+      "button": "Subscribe"
+    },
+    "status": {
+      "text": "Support portal",
+      "url": "https://support.appscode.com"
+    },
+    "social": [
+      {
+        "name": "GitHub",
+        "url": "https://github.com/appscode",
+        "icon": "github"
+      },
+      {
+        "name": "X",
+        "url": "https://x.com/AppsCodeHQ",
+        "icon": "x"
+      },
+      {
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/company/appscode",
+        "icon": "linkedin"
+      },
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/c/AppsCodeInc",
+        "icon": "youtube"
+      },
+      {
+        "name": "Slack",
+        "url": "https://slack.appscode.com",
+        "icon": "slack"
+      }
+    ]
+  },
+  "tech": {
+    "EKS": {
+      "logo": "/assets/images/technical-expertise/eks.svg"
+    },
+    "GKE": {
+      "logo": "/assets/images/technical-expertise/gke.svg"
+    },
+    "AKS": {
+      "logo": "/assets/images/technical-expertise/aks.svg"
+    },
+    "OpenShift": {
+      "logo": "/assets/images/technical-expertise/openshift.svg"
+    },
+    "Rancher": {
+      "logo": "/assets/images/technical-expertise/rancher.svg"
+    },
+    "DigitalOcean": {
+      "logo": "/assets/home/logos/digitalocean.webp"
+    },
+    "Akamai": {
+      "logo": "/assets/images/icon/cloud-service-provider/linode.svg"
+    },
+    "Kubernetes": {
+      "logo": "/assets/images/technical-expertise/kubernetes.svg"
+    },
+    "Bare metal": {
+      "icon": "server"
+    },
+    "On-prem": {
+      "icon": "server"
+    },
+    "Air-gapped": {
+      "icon": "shield"
+    },
+    "Helm": {
+      "logo": "/assets/images/technical-expertise/helm.svg"
+    },
+    "Prometheus": {
+      "logo": "/assets/images/technical-expertise/prometheus.svg"
+    },
+    "Grafana": {
+      "logo": "/assets/images/technical-expertise/grafana.svg"
+    },
+    "Argo CD": {
+      "logo": "/assets/images/technical-expertise/argocd.svg"
+    },
+    "Flux": {
+      "logo": "/assets/images/technical-expertise/fluxcd.svg"
+    },
+    "cert-manager": {
+      "icon": "key"
+    },
+    "Gateway API": {
+      "logo": "/assets/images/technical-expertise/kubernetes.svg"
+    },
+    "RBAC": {
+      "logo": "/assets/images/technical-expertise/kubernetes.svg"
+    },
+    "TLS": {
+      "icon": "lock"
+    },
+    "Vault": {
+      "logo": "/assets/images/technical-expertise/vault.svg"
+    },
+    "KubeVault": {
+      "logo": "/assets/images/products/kubevault/kubevault-512x512.svg"
+    },
+    "kubedb": {
+      "logo": "/assets/images/products/kubedb/kubedb-icon.svg"
+    },
+    "kubestash": {
+      "logo": "/assets/images/products/kubestash/kubestash-icon.svg"
+    },
+    "kubevault": {
+      "logo": "/assets/images/products/kubevault/kubevault-512x512.svg"
+    },
+    "voyagermesh": {
+      "logo": "/assets/images/products/voyager/voyager-512x512.svg"
+    },
+    "PostgreSQL": {
+      "logo": "/assets/images/databases/logos/postgresql.svg"
+    },
+    "MySQL": {
+      "logo": "/assets/images/databases/logos/mysql.svg"
+    },
+    "MongoDB": {
+      "logo": "/assets/images/databases/logos/mongodb.svg"
+    },
+    "Redis": {
+      "logo": "/assets/images/databases/logos/redis.svg"
+    }
+  }
+}

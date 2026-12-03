@@ -81,6 +81,15 @@ gen-prod:
 	rm -rf public
 	hugo --minify --config=config.yaml
 
+# Regenerate static/assets/css/home-base.css (main.css trimmed to what the
+# homepage uses). Run after changing the homepage markup or main.css.
+.PHONY: home-css
+home-css:
+	$(eval TMP := $(shell mktemp -d))
+	hugo --config=config.yaml -d $(TMP) --quiet
+	node hack/purge-home-css.js $(TMP)/index.html
+	rm -rf $(TMP)
+
 # .PHONY: release
 # release: gen-prod
 # 	firebase use prod

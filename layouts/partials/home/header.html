@@ -1,0 +1,134 @@
+{{/*
+  Site header: sticky nav, Products mega menu and mobile sheet. Used on every page
+  (base layout). Copy lives in data/products/appscode/home.json → nav; styles in
+  static/assets/css/home.css; behaviour in static/assets/js/home.js.
+*/}}
+{{ $h := site.Data.products.appscode.home }}
+{{ $ver := "" }}{{ range site.Data.products.kubedb.versions }}{{ if and (not $ver) (ne .version "master") }}{{ $ver = .version }}{{ end }}{{ end }}
+{{ if .IsHome }}<a class="hp-skip pt-8 pr-14 pb-8 pl-14" href="#main">Skip to content</a>{{ end }}
+<header class="hp-header" id="hpHeader">
+    <iframe src="/notification-top/" id="notification" frameborder="0" scrolling="no" style="display: flex; width: 100%; height: 0px;" title="notification"></iframe>
+    <script>
+        window.addEventListener("message", function (event) {
+            var baseURL = "{{ site.BaseURL }}".replace(/\/$/, "");
+            if (event.origin !== baseURL) { return; }
+            document.querySelector("#notification").style.height = event.data + "px";
+        }, false);
+    </script>
+
+    <nav class="hp-nav" aria-label="Primary">
+        <div class="hp-container hp-nav__bar is-flex is-align-items-center">
+            <a class="hp-nav__logo" href="/" aria-label="AppsCode home">
+                <img src="{{ site.Data.products.appscode.logo.src }}" alt="AppsCode" width="132" height="28" loading="eager">
+            </a>
+
+            <ul class="hp-nav__links is-align-items-center m-0 p-0" role="list">
+                <li class="hp-nav__item hp-nav__item--mega">
+                    <button class="hp-nav__link is-inline-flex is-align-items-center pt-0 pr-12 pb-0 pl-12" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="hpMega" data-hp-mega>
+                        Products {{ partial "home/icon.html" (dict "name" "chevron-down" "size" 14 "class" "hp-nav__chev") }}
+                    </button>
+                    <div class="hp-mega" id="hpMega" hidden>
+                        <div class="hp-mega__grid">
+                            <div class="hp-mega__list p-12">
+                                <p class="hp-mega__heading pt-8 pr-12 pb-8 pl-12">Products</p>
+                                <ul role="list">
+                                    {{ range $i, $p := $h.nav.products }}
+                                    <li>
+                                        <a class="hp-mega__item is-flex is-align-items-center pt-10 pr-12 pb-10 pl-12{{ if eq $i 0 }} is-active{{ end }}" href="{{ $p.url }}" data-hp-mega-item="{{ $i }}">
+                                            <span class="hp-mega__icon"><img src="{{ $p.icon }}" alt="" width="22" height="22" loading="lazy"></span>
+                                            <span class="hp-mega__body">
+                                                <span class="hp-mega__title is-block">{{ $p.title }}</span>
+                                                <span class="hp-mega__cat is-block mt-2">{{ $p.category }}</span>
+                                            </span>
+                                            {{ partial "home/icon.html" (dict "name" "chevron-down" "size" 14 "class" "hp-mega__caret") }}
+                                        </a>
+                                    </li>
+                                    {{ end }}
+                                </ul>
+                            </div>
+                            <div class="hp-mega__preview">
+                                {{ range $i, $p := $h.nav.products }}
+                                <div class="hp-mega__panel p-24" data-hp-mega-panel="{{ $i }}"{{ if ne $i 0 }} hidden{{ end }}>
+                                    <div class="hp-mega__phead is-flex is-align-items-center">
+                                        <span class="hp-mega__icon hp-mega__icon--lg"><img src="{{ $p.icon }}" alt="" width="26" height="26" loading="lazy"></span>
+                                        <span>
+                                            <span class="hp-mega__cat is-block">{{ $p.category }}</span>
+                                            <span class="hp-mega__pname is-block mt-2">{{ $p.title }}</span>
+                                        </span>
+                                    </div>
+                                    <p class="hp-mega__summary mt-16">{{ $p.summary }}</p>
+                                    <ul class="hp-mega__features mt-16" role="list">
+                                        {{ range $p.features }}<li class="is-flex">{{ partial "home/icon.html" (dict "name" "check" "size" 14) }}<span>{{ . }}</span></li>{{ end }}
+                                    </ul>
+                                    <div class="hp-mega__links is-flex is-flex-wrap-wrap mt-20">
+                                        <a class="hp-btn hp-btn--primary hp-btn--sm is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ $p.url }}">Explore {{ $p.title }} {{ partial "home/icon.html" (dict "name" "arrow-right" "size" 14) }}</a>
+                                        <a class="hp-btn hp-btn--secondary hp-btn--sm is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ $p.docs }}">{{ partial "home/icon.html" (dict "name" "book-open" "size" 14 "class" "hp-btn__lead") }}Docs</a>
+                                        <a class="hp-mega__textlink is-inline-flex is-align-items-center" href="{{ $p.pricing }}">Pricing</a>
+                                    </div>
+                                </div>
+                                {{ end }}
+                            </div>
+                            <div class="hp-mega__aside p-20">
+                                <p class="hp-mega__heading mb-10">More tools</p>
+                                <ul class="hp-mega__tools" role="list">
+                                    {{ range $h.nav.products_secondary }}
+                                    <li><a class="hp-mega__mini is-block pt-8 pr-10 pb-8 pl-10" href="{{ .url }}"><span class="hp-mega__title is-flex is-align-items-center is-justify-content-space-between">{{ .title }}{{ partial "home/icon.html" (dict "name" "arrow-up-right" "size" 13 "class" "hp-mega__go") }}</span><span class="hp-mega__desc is-block mt-2">{{ .description }}</span></a></li>
+                                    {{ end }}
+                                </ul>
+                                <p class="hp-mega__heading mt-20 mb-6">Resources</p>
+                                <ul class="hp-mega__res" role="list">
+                                    {{ range $h.nav.resources }}
+                                    <li><a class="is-flex is-align-items-center pt-6 pb-6" href="{{ .url }}">{{ partial "home/icon.html" (dict "name" .icon "size" 15) }}{{ .title }}</a></li>
+                                    {{ end }}
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="hp-mega__foot is-flex is-align-items-center is-justify-content-space-between pt-12 pr-20 pb-12 pl-20">
+                            {{ with $ver }}
+                            <a class="hp-mega__release is-inline-flex is-align-items-center" href="https://kubedb.com/docs/{{ . }}/CHANGELOG-{{ . }}/"><span class="hp-pill__tag is-inline-flex is-align-items-center">New</span><span>KubeDB {{ . }} is out</span><span class="hp-mega__muted">Read the changelog</span>{{ partial "home/icon.html" (dict "name" "arrow-right" "size" 13 "class" "hp-mega__go") }}</a>
+                            {{ end }}
+                            {{ with $h.nav.mega_footer }}
+                            <span class="hp-mega__help"><span class="hp-mega__muted">{{ .text }}</span> <a href="{{ .link_url }}">{{ .link_text }} →</a></span>
+                            {{ end }}
+                        </div>
+                    </div>
+                </li>
+                {{ range $h.nav.links }}
+                <li class="hp-nav__item"><a class="hp-nav__link is-inline-flex is-align-items-center pt-0 pr-12 pb-0 pl-12" href="{{ cond (and (strings.HasPrefix .url "#") (not $.IsHome)) (print "/" .url) .url }}">{{ .title }}</a></li>
+                {{ end }}
+            </ul>
+
+            <div class="hp-nav__actions is-align-items-center">
+                <a class="hp-btn hp-btn--secondary hp-btn--sm is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ $h.nav.sign_in.url }}">{{ $h.nav.sign_in.text }}</a>
+                <a class="hp-btn hp-btn--primary hp-btn--sm is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ $h.nav.contact.url }}">{{ $h.nav.contact.text }}</a>
+            </div>
+
+            <button class="hp-nav__toggle ml-auto" type="button" aria-expanded="false" aria-controls="hpSheet" aria-label="Open menu" data-hp-sheet>
+                <span></span><span></span>
+            </button>
+        </div>
+
+        <div class="hp-sheet pt-16 pr-0 pb-24 pl-0" id="hpSheet" hidden>
+            <div class="hp-container">
+                <p class="hp-label">Products</p>
+                <ul class="hp-sheet__products" role="list">
+                    {{ range $h.nav.products }}
+                    <li>
+                        <a class="hp-mega__product is-flex p-14" href="{{ .url }}">
+                            <span class="hp-mega__icon"><img src="{{ .icon }}" alt="" width="24" height="24" loading="lazy"></span>
+                            <span><span class="hp-mega__title is-block">{{ .title }}</span><span class="hp-mega__desc is-block mt-3">{{ .description }}</span></span>
+                        </a>
+                    </li>
+                    {{ end }}
+                </ul>
+                <ul class="hp-sheet__links" role="list">
+                    {{ range $h.nav.links }}<li><a href="{{ cond (and (strings.HasPrefix .url "#") (not $.IsHome)) (print "/" .url) .url }}">{{ .title }}</a></li>{{ end }}
+                </ul>
+                <div class="hp-sheet__ctas mt-20">
+                    <a class="hp-btn hp-btn--primary is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ $h.nav.contact.url }}">{{ $h.nav.contact.text }}</a>
+                    <a class="hp-btn hp-btn--secondary is-relative is-inline-flex is-align-items-center is-justify-content-center has-text-weight-semibold" href="{{ $h.nav.sign_in.url }}">{{ $h.nav.sign_in.text }}</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
