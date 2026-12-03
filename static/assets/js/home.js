@@ -1,4 +1,5 @@
-/* AppsCode homepage interactions. Loaded only by layouts/index.html. */
+/* AppsCode homepage interactions. Also loaded on every other page for the shared
+   header and cookie notice; each feature checks its elements exist first. */
 (function () {
     "use strict";
 
@@ -19,8 +20,9 @@
 
     /* ---------- Header: scrolled state ---------- */
     var header = document.getElementById("hpHeader");
-    // The shared back-to-top button (base layout); main.js isn't loaded here.
-    var toTop = document.getElementById("goTop");
+    // The shared back-to-top button (base layout). Other pages load main.js, which
+    // already drives it, so home.js only takes it over on the homepage.
+    var toTop = document.documentElement.classList.contains("hp-page") ? document.getElementById("goTop") : null;
     var ticking = false;
     function onScroll() {
         if (ticking) return;

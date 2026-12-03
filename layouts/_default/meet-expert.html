@@ -2,7 +2,8 @@
 
 {{ $productName := .Params.product_name }}
 
-<section>
+{{/* Top padding clears the fixed site header (and the announcement bar above it). */}}
+<section class="pt-100">
   <div class="container">
     <div class="columns">
         <div class="column has-text-centered">

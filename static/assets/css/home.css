@@ -145,9 +145,11 @@
     }
 }
 
-/* ---------- Base (homepage only) ---------- */
-html { scroll-padding-top: 88px; }
-html, body {
+/* ---------- Base ----------
+   home.css also loads on every other page for the shared header, footer and cookie
+   notice, so page-level rules are limited to the homepage (html.hp-page). */
+html.hp-page { scroll-padding-top: 88px; }
+html.hp-page, html.hp-page body {
     background: var(--hp-bg);
     color: var(--hp-text);
     font-family: var(--hp-font-body);
@@ -156,7 +158,7 @@ html, body {
     text-rendering: optimizeLegibility;
 }
 /* clip (not hidden) so <body> does not become a scroll box, which would break the sticky nav */
-body { overflow-x: hidden; overflow-x: clip; }
+html.hp-page body { overflow-x: hidden; overflow-x: clip; }
 .hp, .hp-header, .hp-footer {
     font-family: var(--hp-font-body); font-size: 17px; line-height: 1.6; color: var(--hp-text);
     font-feature-settings: "cv11", "ss01", "ss03";
@@ -176,7 +178,7 @@ body { overflow-x: hidden; overflow-x: clip; }
     .hp-container { margin-left: max(0px, round(down, (100% - var(--hp-max) - 2 * var(--hp-gutter)) / 2, 1px)); margin-right: 0; }
 }
 .hp :focus-visible, .hp-header :focus-visible, .hp-footer :focus-visible { outline: 2px solid var(--hp-accent); outline-offset: 3px; border-radius: 2px; }
-::selection { background: rgba(0, 166, 81, .2); }
+html.hp-page ::selection { background: rgba(0, 166, 81, .2); }
 
 .hp-skip { position: absolute; left: 16px; top: -48px; z-index: 100; border-radius: var(--hp-r-md); background: var(--hp-primary); color: var(--hp-on-primary) !important; font: 500 14px var(--hp-font-body); }
 .hp-skip:focus { top: 12px; }
@@ -298,6 +300,10 @@ body { overflow-x: hidden; overflow-x: clip; }
 /* The header box is dissolved so the nav bar itself can stick for the whole page;
    the announcement iframe above it scrolls away normally. */
 .hp-header { display: contents; }
+/* Inner pages were laid out under the old fixed header (their heroes carry top padding
+   for it), so there the whole header stays fixed instead of sticky. */
+html:not(.hp-page) .hp-header { display: block; position: fixed; top: 0; left: 0; right: 0; z-index: 50; }
+html:not(.hp-page) .hp-nav { position: relative; }
 .hp-nav { position: sticky; top: 0; z-index: 50; }
 .hp-nav { background: var(--hp-nav-bg); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); border-bottom: 1px solid var(--hp-border); transition: border-color var(--hp-fast), background-color var(--hp-fast), box-shadow var(--hp-fast);
 }
@@ -392,6 +398,8 @@ body { overflow-x: hidden; overflow-x: clip; }
 .hp-sheet { border-top: 1px solid var(--hp-border); background: var(--hp-bg); max-height: calc(100vh - 64px); overflow-y: auto; }
 .hp-sheet[hidden] { display: none; }
 .hp-sheet__products { display: grid; gap: 2px; margin: 8px -14px 16px !important; } /* beats the ul[role=list] reset */
+.hp-sheet__products .hp-mega__product { gap: 14px; align-items: center; border-radius: 4px; transition: background-color var(--hp-fast); }
+.hp-sheet__products .hp-mega__product:hover { background: var(--hp-surface); }
 .hp-sheet__links { border-top: 1px solid var(--hp-border); }
 .hp-sheet__links a { display: block; padding: 14px 0; border-bottom: 1px solid var(--hp-border); font-weight: 500; font-size: 16px; }
 .hp-sheet__ctas { display: grid; gap: 10px; }

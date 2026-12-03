@@ -24,6 +24,10 @@
 {{ with $script := resources.Get "/assets/js/main.js" | resources.Minify | resources.Fingerprint }}
 <script src="{{ $script.RelPermalink }}" defer></script>
 {{ end }}
+<!-- Shared header (mega menu, mobile sheet, pinned state) and cookie notice -->
+{{ with resources.Get "/assets/js/home.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ .RelPermalink }}" defer></script>
+{{ end }}
 {{ end }}
 
 <!-- Start of HubSpot Embed Code -->
