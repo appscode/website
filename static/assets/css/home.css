@@ -456,6 +456,7 @@ body { overflow-x: hidden; overflow-x: clip; }
 /* Less room under each section than above it: the grids and cards already end on a
    border, so a full section pad below them read as an empty band before the next rule. */
 .hp-section { padding: var(--hp-section) 0 calc(var(--hp-section) * .72); }
+@media (max-width: 1023px) { .hp-section { padding-bottom: var(--hp-section); } } /* stacked layouts end on open space, not a grid edge */
 .hp-section--tint { background: var(--hp-surface); }
 .hp-head { display: grid; gap: 14px; max-width: 940px; margin-bottom: clamp(32px, 4vw, 48px); }
 .hp-head--center { margin-left: auto; margin-right: auto; justify-items: center; }
@@ -463,6 +464,9 @@ body { overflow-x: hidden; overflow-x: clip; }
 .hp-head--split { max-width: none; }
 /* .column sets display:block and loads later, hence the two-class selectors */
 .hp-head .hp-head__col { display: grid; gap: 18px; justify-items: start; align-content: start; }
+/* The heading column always starts at the top; only the intro column bottom-aligns.
+   Otherwise a taller intro (Services, Databases) pushes the heading further down. */
+.hp-head--split .columns > .hp-head__col:first-child { align-self: flex-start; }
 .hp-head .hp-head__aside { gap: 20px; }
 .hp-head--split .hp-sub { max-width: 520px; }
 /* Wide screens: keep headings and copy off the page rails (grids and cards still
@@ -719,7 +723,7 @@ body { overflow-x: hidden; overflow-x: clip; }
 .hp-viz-airgap__hop i { font: 500 10.5px var(--hp-font-mono); font-style: normal; letter-spacing: .04em; text-transform: uppercase; }
 @media (max-width: 639px) {
     .hp-viz-airgap__flow { grid-template-columns: 1fr; }
-    .hp-viz-airgap__hop { grid-auto-flow: column; align-items: center; gap: 6px; }
+    .hp-viz-airgap__hop { grid-auto-flow: column; justify-content: center; align-items: center; gap: 6px; }
     .hp-viz-airgap__hop .hp-icon { transform: rotate(90deg); }
 }
 
@@ -734,6 +738,7 @@ body { overflow-x: hidden; overflow-x: clip; }
 .hp-card--link:hover .hp-product__go, .hp-service:hover .hp-product__go, .hp-repo:hover .hp-product__go { color: var(--hp-on-primary); background: var(--hp-primary); border-color: var(--hp-primary); }
 .hp-product__name { font: 600 22px/1.2 var(--hp-font-display); letter-spacing: -0.03em; color: var(--hp-text) !important; }
 /* The card is an <article>; its name link covers the whole card so it stays one big target. */
+.hp-product__stretch { color: inherit !important; }
 .hp-product__stretch::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .hp-product__stretch:focus-visible { outline: none; }
 .hp-product:has(.hp-product__stretch:focus-visible) { outline: 2px solid var(--hp-accent); outline-offset: -2px; }
@@ -824,7 +829,7 @@ body { overflow-x: hidden; overflow-x: clip; }
 .hp-services > li { display: flex; }
 .hp-service { gap: 8px; width: 100%; min-height: 0; }
 .hp-service__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 4px; background: var(--hp-surface); border: 1px solid var(--hp-border); color: var(--hp-accent-text); box-shadow: var(--hp-highlight), var(--hp-shadow-sm); }
-.hp-service__title { font: 600 18px/1.3 var(--hp-font-display); letter-spacing: -0.02em; }
+.hp-service__title { font: 600 18px/1.3 var(--hp-font-display); letter-spacing: -0.02em; color: var(--hp-text); }
 .hp-service__desc { font-size: 15px; line-height: 1.55; color: var(--hp-text-2); text-wrap: pretty; }
 .hp-service { display: flex; flex-direction: column; }
 .hp-service__desc { flex: 1; }

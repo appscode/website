@@ -473,7 +473,7 @@
                     </span>
                     <span class="hp-label">{{ .category }}</span>
                     {{/* The name link stretches over the whole card; the GitHub link sits above it. */}}
-                    <a class="hp-product__name hp-product__stretch" href="{{ .url }}">{{ .name }}</a>
+                    <h3 class="hp-product__name"><a class="hp-product__stretch" href="{{ .url }}">{{ .name }}</a></h3>
                     <span class="hp-product__desc">{{ .description }}</span>
                     <span class="hp-product__meta is-flex is-flex-wrap-wrap mt-18">{{ range .meta }}<span>{{ . }}</span>{{ end }}</span>
                     {{ with .github }}<a class="hp-product__gh is-relative is-inline-flex is-align-items-center mt-16" href="{{ . }}">{{ partial "home/icon.html" (dict "name" "github" "size" 14) }}<span>{{ strings.TrimPrefix "https://" . }}</span></a>{{ end }}
@@ -701,7 +701,7 @@ orders-db-upgrade   UpdateVersion   <span class="t-ok">Successful</span>   6m</c
                             <span class="hp-service__icon">{{ partial "home/icon.html" (dict "name" .icon "size" 20) }}</span>
                             <span class="hp-product__go">{{ partial "home/icon.html" (dict "name" "arrow-up-right" "size" 16) }}</span>
                         </span>
-                        <span class="hp-service__title">{{ .title }}</span>
+                        <h3 class="hp-service__title">{{ .title }}</h3>
                         <span class="hp-service__desc">{{ .description }}</span>
                         {{ with .stack }}<span class="hp-service__stack mt-18 pt-16">{{ range . }}<span title="{{ . }}">{{ partial "home/tech.html" (dict "name" . "size" 18) }}</span>{{ end }}</span>{{ end }}
                     </a>
@@ -740,7 +740,7 @@ orders-db-upgrade   UpdateVersion   <span class="t-ok">Successful</span>   6m</c
                     <li>
                         <a class="hp-card hp-card--link hp-repo is-relative p-20" href="{{ .url }}">
                             <span class="hp-repo__top is-flex is-justify-content-space-between is-align-items-center mb-16"><span class="hp-repo__logo">{{ partial "home/icon.html" (dict "name" .icon "size" 20) }}</span><span class="hp-product__go">{{ partial "home/icon.html" (dict "name" "arrow-up-right" "size" 14) }}</span></span>
-                            <span class="hp-repo__title">{{ .title }}</span>
+                            <h3 class="hp-repo__title">{{ .title }}</h3>
                             <span class="hp-repo__desc">{{ .description }}</span>
                             <span class="hp-repo__name mt-10">{{ .display }}</span>
                         </a>
