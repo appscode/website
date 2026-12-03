@@ -184,9 +184,9 @@ body { overflow-x: hidden; overflow-x: clip; }
 /* main.css styles bare <a> and <blockquote> and loads after this file, so
    anchors that carry hp-* classes restate their color explicitly. */
 .hp-card--link, .hp-mega__product, .hp-mega__mini, .hp-mega__news, .hp-nav__logo,
-.hp-sheet__links a, .hp-footer__brand a, .hp-oss__link, .hp-pill { color: var(--hp-text); }
+.hp-sheet__links a, .hp-footer__brand a, .hp-pill { color: var(--hp-text); }
 .hp-card--link:hover, .hp-mega__product:hover, .hp-mega__mini:hover, .hp-mega__news:hover,
-.hp-sheet__links a:hover, .hp-oss__link:hover { color: var(--hp-text); }
+.hp-sheet__links a:hover { color: var(--hp-text); }
 .hp-quote blockquote { border: 0; padding: 0; margin: 0; background: none; quotes: none; }
 
 /* ---------- Page frame: rails + crosshair rules (wide screens) ---------- */
@@ -633,6 +633,16 @@ body { overflow-x: hidden; overflow-x: clip; }
 .hp-dbgrid__logo img { width: 22px; height: 22px; object-fit: contain; }
 .hp-dbgrid__item--more { grid-column: 1 / -1; font: 400 12.5px/1.5 var(--hp-font-mono); color: var(--hp-text-2); background: var(--hp-bg); box-shadow: none; }
 .hp-dbgrid__item--more:hover { transform: none; box-shadow: none; }
+.hp-dbgrid__all { display: none; grid-column: 1 / -1; }
+.hp-dbgrid__all a { gap: 12px; padding: 14px 16px; font-size: 14px; }
+.hp-dbgrid__all a > span:last-child { gap: 6px; white-space: nowrap; }
+.hp-dbgrid__all a > span:first-child { font: 400 12.5px var(--hp-font-mono); color: var(--hp-text-2); }
+@media (max-width: 639px) {
+    .hp-dbgrid__item:nth-child(n+13), .hp-dbgrid__item--more { display: none !important; } /* beats is-flex */
+    .hp-dbgrid__all { display: block; }
+    /* The install output is wider than a phone; fade the edge so it reads as scrollable. */
+    .hp-how__panel .hp-code { font-size: 11.5px; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+}
 @media (min-width: 640px) { .hp-dbgrid { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 900px) { .hp-dbgrid { grid-template-columns: repeat(4, 1fr); } }
 @media (min-width: 1100px) {
@@ -693,19 +703,21 @@ body { overflow-x: hidden; overflow-x: clip; }
 .hp-spark { width: 100%; height: 64px; }
 .hp-spark__line { fill: none; stroke: var(--hp-accent); stroke-width: 1.75; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .hp-spark__area { fill: var(--hp-accent-tint); }
-/* Platform grid: real logos in a hairline table */
-.hp-platforms { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; padding: 1px; width: 100%; }
-@media (min-width: 640px) { .hp-platforms { grid-template-columns: repeat(4, 1fr); } }
-.hp-platforms li {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-    min-height: 74px; padding: 12px 8px;
-    background: var(--hp-surface); box-shadow: 0 0 0 1px var(--hp-border);
-    font: 500 12.5px var(--hp-font-mono); color: var(--hp-text-2); text-align: center;
-    transition: background-color var(--hp-fast);
+/* Air-gapped install flow (Run anywhere tile): upstream -> your registry -> sealed cluster */
+.hp-viz-airgap { display: grid; gap: 14px; width: 100%; }
+.hp-viz-airgap__flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
+.hp-viz-airgap__node { display: grid; gap: 6px; min-width: 0; padding: 14px 12px; border-radius: 4px; background: var(--hp-surface); border: 1px solid var(--hp-border); box-shadow: var(--hp-shadow-sm); text-align: center; }
+.hp-viz-airgap__node .hp-label { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+.hp-viz-airgap__node b { font: 500 12.5px var(--hp-font-mono); color: var(--hp-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hp-viz-airgap__node.is-sealed { border-color: var(--hp-accent); box-shadow: inset 0 2px 0 var(--hp-accent), var(--hp-shadow-sm); }
+.hp-viz-airgap__node.is-sealed b { color: var(--hp-accent-text); }
+.hp-viz-airgap__hop { display: grid; justify-items: center; gap: 2px; color: var(--hp-muted); }
+.hp-viz-airgap__hop i { font: 500 10.5px var(--hp-font-mono); font-style: normal; letter-spacing: .04em; text-transform: uppercase; }
+@media (max-width: 639px) {
+    .hp-viz-airgap__flow { grid-template-columns: 1fr; }
+    .hp-viz-airgap__hop { grid-auto-flow: column; align-items: center; gap: 6px; }
+    .hp-viz-airgap__hop .hp-icon { transform: rotate(90deg); }
 }
-.hp-platforms li:hover { background: var(--hp-bg); color: var(--hp-text); }
-.hp-platforms .hp-tech { width: 28px; height: 28px; }
-.hp-platforms .hp-tech--icon { color: var(--hp-text-2); }
 
 /* ---------- Products ---------- */
 .hp-products { display: grid; gap: 16px; grid-template-columns: 1fr; }
@@ -716,7 +728,13 @@ body { overflow-x: hidden; overflow-x: clip; }
 .hp-product__icon img { width: 32px; height: 32px; object-fit: contain; }
 .hp-product__go { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 2px; border: 1px solid var(--hp-border); color: var(--hp-muted); background: var(--hp-surface); transition: all 240ms var(--hp-ease); }
 .hp-card--link:hover .hp-product__go, .hp-service:hover .hp-product__go, .hp-repo:hover .hp-product__go { color: var(--hp-on-primary); background: var(--hp-primary); border-color: var(--hp-primary); }
-.hp-product__name { font: 600 22px/1.2 var(--hp-font-display); letter-spacing: -0.03em; }
+.hp-product__name { font: 600 22px/1.2 var(--hp-font-display); letter-spacing: -0.03em; color: var(--hp-text) !important; }
+/* The card is an <article>; its name link covers the whole card so it stays one big target. */
+.hp-product__stretch::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.hp-product__stretch:focus-visible { outline: none; }
+.hp-product:has(.hp-product__stretch:focus-visible) { outline: 2px solid var(--hp-accent); outline-offset: -2px; }
+.hp-product__gh { z-index: 2; align-self: flex-start; gap: 7px; font: 400 12.5px var(--hp-font-mono); color: var(--hp-muted) !important; transition: color var(--hp-fast); }
+.hp-product__gh:hover { color: var(--hp-text) !important; text-decoration: underline; text-underline-offset: 3px; }
 .hp-product__desc { font-size: 15px; line-height: 1.6; color: var(--hp-text-2); flex: 1; text-wrap: pretty; }
 .hp-product__meta { gap: 6px; padding-top: 16px; border-top: 1px dashed var(--hp-border); }
 .hp-product__meta span { font: 500 11.5px var(--hp-font-mono); color: var(--hp-text-2); padding: 4px 8px; border-radius: 2px; background: var(--hp-surface-2); }
@@ -742,10 +760,13 @@ body { overflow-x: hidden; overflow-x: clip; }
 
 /* ---------- Metrics band ---------- */
 .hp-metrics { padding: clamp(48px, 5vw, 72px) 0; }
-.hp-metrics__list { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--hp-border); border-radius: var(--hp-r-xl); background: var(--hp-surface); box-shadow: var(--hp-highlight), var(--hp-shadow-sm); }
-.hp-metrics__list li { display: grid; gap: 12px; padding: 28px 22px; border-bottom: 1px solid var(--hp-border); }
-.hp-metrics__list li:nth-child(odd) { border-right: 1px solid var(--hp-border); }
-.hp-metrics__list li:last-child { grid-column: 1 / -1; border-right: 0; border-bottom: 0; }
+.hp-metrics__band { display: grid; border: 1px solid var(--hp-border); border-radius: var(--hp-r-xl); background: var(--hp-surface); box-shadow: var(--hp-highlight), var(--hp-shadow-sm); }
+.hp-metrics__intro { display: grid; align-content: center; gap: 8px; padding: 28px 22px; border-bottom: 1px solid var(--hp-border); }
+.hp-metrics__title { font: 600 22px/1.25 var(--hp-font-display); letter-spacing: -0.02em; color: var(--hp-text); }
+.hp-metrics__note { font-size: 14px; color: var(--hp-muted); }
+.hp-metrics__list { display: grid; grid-template-columns: repeat(2, 1fr); }
+.hp-metrics__list li { display: grid; gap: 12px; padding: 28px 22px; }
+.hp-metrics__list li + li { border-left: 1px solid var(--hp-border); }
 .hp-metrics__value {
     font: 600 clamp(40px, 4.2vw, 60px)/1 var(--hp-font-display); letter-spacing: -0.045em;
     color: var(--hp-text);
@@ -753,9 +774,9 @@ body { overflow-x: hidden; overflow-x: clip; }
 }
 .hp-metrics__label { font-size: 14px; color: var(--hp-text-2); border-top: 1px solid var(--hp-border); }
 @media (min-width: 900px) {
-    .hp-metrics__list { grid-template-columns: repeat(5, 1fr); }
-    .hp-metrics__list li, .hp-metrics__list li:nth-child(odd) { border-bottom: 0; border-right: 1px solid var(--hp-border); padding: 28px 28px; }
-    .hp-metrics__list li:last-child { grid-column: auto; border-right: 0; }
+    .hp-metrics__band { grid-template-columns: 1fr 1fr; }
+    .hp-metrics__intro { padding: 28px 32px; border-bottom: 0; border-right: 1px solid var(--hp-border); }
+    .hp-metrics__list li { padding: 28px 32px; }
 }
 
 /* ---------- Customer stories ---------- */
@@ -808,22 +829,17 @@ body { overflow-x: hidden; overflow-x: clip; }
 
 /* ---------- Open source ---------- */
 @media (min-width: 1024px) { .hp-oss .hp-head { margin-bottom: 0; } }
-.hp-oss__links { display: grid; border-top: 1px solid var(--hp-border); }
-.hp-oss__link { gap: 12px; padding: 14px 2px; border-bottom: 1px solid var(--hp-border); font-size: 15px; transition: color var(--hp-fast), padding var(--hp-fast); }
-.hp-oss__link > .hp-icon:first-child { color: var(--hp-muted); }
-.hp-oss__link span { flex: 1; }
-.hp-oss__arrow { color: var(--hp-muted); transition: transform var(--hp-fast); }
-.hp-oss__link:hover { padding-left: 6px; }
-.hp-oss__link:hover .hp-oss__arrow { transform: translateX(3px); color: var(--hp-text); }
 .hp-oss__side { display: grid; gap: 24px; }
 .hp-repos { display: grid; gap: 12px; }
 @media (min-width: 640px) { .hp-repos { grid-template-columns: repeat(2, 1fr); } }
 .hp-repo { gap: 6px; }
 .hp-repo__logo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 4px; border: 1px solid var(--hp-border); background: var(--hp-surface); box-shadow: var(--hp-shadow-sm); }
-.hp-repo__name { font: 400 14px var(--hp-font-mono); color: var(--hp-muted); }
+.hp-repo__title { font: 600 17px/1.3 var(--hp-font-display); letter-spacing: -0.015em; color: var(--hp-text); }
+.hp-repo__logo .hp-icon { color: var(--hp-text-2); }
+.hp-repo__name { font: 400 12.5px var(--hp-font-mono); color: var(--hp-muted); }
 .hp-repo__name b { color: var(--hp-text); font-weight: 500; }
 .hp-repo__desc { font-size: 14px; color: var(--hp-text-2); }
-.hp-eco { display: grid; gap: 12px; }
+.hp-eco { display: grid; gap: 12px; margin-top: 18px; }
 
 /* ---------- Final CTA: full-bleed near-black navy band ---------- */
 .hp-final { position: relative; background: var(--hp-ink); color: #B4C0C6; }
@@ -944,7 +960,7 @@ body { overflow-x: hidden; overflow-x: clip; }
    trailing slots stay blank instead of showing a grey block. */
 /* padding needs !important: the list reset (:where(...) ul[role="list"]) outranks
    a single class and would let edge cells' rings spill 1px past the rails. */
-.hp-dbgrid, .hp-bento, .hp-products, .hp-services, .hp-quotes, .hp-repos, .hp-platforms { gap: 1px !important; padding: 1px !important; }
+.hp-dbgrid, .hp-bento, .hp-products, .hp-services, .hp-quotes, .hp-repos { gap: 1px !important; padding: 1px !important; }
 .hp-dbgrid > li, .hp-bento > .hp-card, .hp-products > .hp-card, .hp-services > li, .hp-quotes > .hp-card, .hp-repos > li {
     border: 0 !important; border-radius: 0 !important;
     box-shadow: 0 0 0 1px var(--hp-border) !important;

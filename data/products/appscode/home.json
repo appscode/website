@@ -451,17 +451,7 @@
       {
         "key": "anywhere",
         "title": "Run anywhere",
-        "description": "The same manifests on managed Kubernetes, bare metal and fully air-gapped clusters.",
-        "platforms": [
-          "EKS",
-          "GKE",
-          "AKS",
-          "OpenShift",
-          "Rancher",
-          "DigitalOcean",
-          "Bare metal",
-          "Air-gapped"
-        ],
+        "description": "The same manifests on managed Kubernetes, bare metal and fully air-gapped clusters, with images mirrored to your own registry.",
         "icon": "globe",
         "label": "Portability"
       }
@@ -483,7 +473,8 @@
           "25+ engines",
           "PITR",
           "Autoscaling"
-        ]
+        ],
+        "github": "https://github.com/kubedb"
       },
       {
         "name": "KubeStash",
@@ -496,7 +487,8 @@
           "GCS",
           "Azure",
           "NFS"
-        ]
+        ],
+        "github": "https://github.com/kubestash"
       },
       {
         "name": "KubeVault",
@@ -508,7 +500,8 @@
           "Vault",
           "OpenBao",
           "PKI"
-        ]
+        ],
+        "github": "https://github.com/kubevault"
       },
       {
         "name": "Voyager Gateway",
@@ -520,7 +513,8 @@
           "Envoy",
           "L4 · L7",
           "Gateway API"
-        ]
+        ],
+        "github": "https://github.com/voyagermesh"
       }
     ]
   },
@@ -560,29 +554,11 @@
         "decimals": 0
       },
       {
-        "value": "25+",
-        "label": "Supported engines",
-        "count": 25,
-        "suffix": "+",
-        "decimals": 0
-      },
-      {
         "value": "100+",
         "label": "Enterprise customers",
         "count": 100,
         "suffix": "+",
         "decimals": 0
-      },
-      {
-        "value": "24/7",
-        "label": "Expert support"
-      },
-      {
-        "value": "99.9%",
-        "label": "Uptime SLA",
-        "count": 99.9,
-        "suffix": "%",
-        "decimals": 1
       }
     ],
     "subtitle": "Figures from AppsCode's production customer base."
@@ -696,31 +672,9 @@
     ]
   },
   "community": {
-    "eyebrow": "Open source",
+    "eyebrow": "Open source & community",
     "title": "Built in the open, on Kubernetes standards",
-    "subtitle": "Our operators are developed on GitHub and integrate with the tools your platform already runs.",
-    "repos": [
-      {
-        "name": "kubedb",
-        "description": "Database operators for Kubernetes",
-        "url": "https://github.com/kubedb"
-      },
-      {
-        "name": "kubestash",
-        "description": "Backup and recovery operator",
-        "url": "https://github.com/kubestash"
-      },
-      {
-        "name": "kubevault",
-        "description": "Vault and OpenBao operator",
-        "url": "https://github.com/kubevault"
-      },
-      {
-        "name": "voyagermesh",
-        "description": "Envoy-based gateway",
-        "url": "https://github.com/voyagermesh"
-      }
-    ],
+    "subtitle": "Every operator is developed in the open and plugs into the tools your platform already runs.",
     "ecosystem_title": "Works with",
     "ecosystem": [
       "Helm",
@@ -732,21 +686,34 @@
       "Vault",
       "OpenShift"
     ],
-    "links": [
+    "channels": [
       {
-        "text": "Read the docs",
+        "title": "Documentation",
+        "description": "Install guides, concepts and API reference for every operator.",
         "url": "https://appscode.com/docs/",
+        "display": "appscode.com/docs",
         "icon": "book-open"
       },
       {
-        "text": "Explore on GitHub",
+        "title": "GitHub",
+        "description": "Source, issues and releases. File a bug or send a pull request.",
         "url": "https://github.com/appscode",
+        "display": "github.com/appscode",
         "icon": "github"
       },
       {
-        "text": "Join the community",
+        "title": "Slack",
+        "description": "Ask questions and talk to the engineers who build the operators.",
         "url": "https://slack.appscode.com",
-        "icon": "message-square"
+        "display": "slack.appscode.com",
+        "icon": "slack"
+      },
+      {
+        "title": "Webinars",
+        "description": "Live walkthroughs and recordings on running data on Kubernetes.",
+        "url": "/webinar/",
+        "display": "appscode.com/webinar",
+        "icon": "calendar"
       }
     ]
   },

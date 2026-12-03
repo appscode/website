@@ -342,6 +342,8 @@
                 </li>
                 {{ end }}
                 <li class="hp-dbgrid__item hp-dbgrid__item--more is-relative is-flex"><span>{{ .more }}</span></li>
+                {{/* Phones show the first 12 engines and this link instead of the rest. */}}
+                <li class="hp-dbgrid__all"><a class="hp-link is-flex is-align-items-center is-justify-content-space-between has-text-weight-medium" href="{{ .cta_url }}"><span>+{{ sub (len .items) 12 }} more engines</span><span class="is-inline-flex is-align-items-center">See all {{ partial "home/icon.html" (dict "name" "arrow-right" "size" 14) }}</span></a></li>
             </ul>
         </div>
     </section>
@@ -416,9 +418,20 @@
                             <ul class="hp-chips hp-chips--logo is-flex-wrap-wrap" role="list">{{ range slice "Prometheus" "Grafana" }}<li>{{ partial "home/tech.html" (dict "name" . "size" 14) }}{{ . }}</li>{{ end }}</ul>
                         </div>
                         {{ else if eq .key "anywhere" }}
-                        <ul class="hp-platforms" role="list">
-                            {{ range .platforms }}<li>{{ partial "home/tech.html" (dict "name" . "size" 28) }}<span>{{ . }}</span></li>{{ end }}
-                        </ul>
+                        <div class="hp-viz-airgap">
+                            <div class="hp-viz-airgap__flow">
+                                <div class="hp-viz-airgap__node"><span class="hp-label">Upstream</span><b>ghcr.io/appscode</b></div>
+                                <span class="hp-viz-airgap__hop">{{ partial "home/icon.html" (dict "name" "arrow-right" "size" 14) }}<i>mirror</i></span>
+                                <div class="hp-viz-airgap__node"><span class="hp-label">Your registry</span><b>registry.internal</b></div>
+                                <span class="hp-viz-airgap__hop">{{ partial "home/icon.html" (dict "name" "arrow-right" "size" 14) }}<i>pull</i></span>
+                                <div class="hp-viz-airgap__node is-sealed"><span class="hp-label">{{ partial "home/icon.html" (dict "name" "lock" "size" 11) }}No egress</span><b>prod-onprem</b></div>
+                            </div>
+                            <ul role="list" class="hp-viz-rows">
+                                <li><span class="hp-dot hp-dot--ok is-inline-block"></span><code>operator images</code><span>14 / 14</span><span class="hp-ok">Mirrored</span></li>
+                                <li><span class="hp-dot hp-dot--ok is-inline-block"></span><code>kubedb-operator</code><span>{{ with $ver }}{{ . }}{{ else }}latest{{ end }}</span><span class="hp-ok">Running</span></li>
+                                <li><span class="hp-dot hp-dot--ok is-inline-block"></span><code>orders-db</code><span>Postgres 16.4</span><span class="hp-ok">Ready</span></li>
+                            </ul>
+                        </div>
                         {{ end }}
                     </div>
                     <div class="hp-bento__copy">
@@ -453,16 +466,18 @@
             </header>
             <div class="hp-products">
                 {{ range .items }}
-                <a class="hp-card hp-card--link hp-product hp-reveal{{ if .featured }} is-featured{{ end }} is-relative p-24" href="{{ .url }}">
+                <article class="hp-card hp-card--link hp-product hp-reveal{{ if .featured }} is-featured{{ end }} is-relative p-24">
                     <span class="hp-product__top is-flex is-justify-content-space-between is-align-items-flex-start mb-18">
                         <span class="hp-product__icon"><img src="{{ .icon }}" alt="" width="32" height="32" loading="lazy"></span>
-                        <span class="hp-product__go">{{ partial "home/icon.html" (dict "name" "arrow-up-right" "size" 16) }}</span>
+                        <span class="hp-product__go" aria-hidden="true">{{ partial "home/icon.html" (dict "name" "arrow-up-right" "size" 16) }}</span>
                     </span>
                     <span class="hp-label">{{ .category }}</span>
-                    <span class="hp-product__name">{{ .name }}</span>
+                    {{/* The name link stretches over the whole card; the GitHub link sits above it. */}}
+                    <a class="hp-product__name hp-product__stretch" href="{{ .url }}">{{ .name }}</a>
                     <span class="hp-product__desc">{{ .description }}</span>
                     <span class="hp-product__meta is-flex is-flex-wrap-wrap mt-18">{{ range .meta }}<span>{{ . }}</span>{{ end }}</span>
-                </a>
+                    {{ with .github }}<a class="hp-product__gh is-relative is-inline-flex is-align-items-center mt-16" href="{{ . }}">{{ partial "home/icon.html" (dict "name" "github" "size" 14) }}<span>{{ strings.TrimPrefix "https://" . }}</span></a>{{ end }}
+                </article>
                 {{ end }}
             </div>
         </div>
@@ -575,7 +590,12 @@ orders-db-upgrade   UpdateVersion   <span class="t-ok">Successful</span>   6m</c
     {{ with $h.metrics }}
     <section class="hp-metrics" aria-label="{{ .title }}">
         <div class="hp-container">
-            <ul class="hp-metrics__list hp-reveal is-clipped" role="list">
+            <div class="hp-metrics__band hp-reveal is-clipped">
+            <div class="hp-metrics__intro">
+                <p class="hp-metrics__title">{{ .title }}</p>
+                {{ with .subtitle }}<p class="hp-metrics__note">{{ . }}</p>{{ end }}
+            </div>
+            <ul class="hp-metrics__list" role="list">
                 {{ range .items }}
                 <li>
                     <span class="hp-metrics__value"{{ with .count }} data-hp-count="{{ . }}"{{ end }}{{ with .suffix }} data-suffix="{{ . }}"{{ end }}{{ with .decimals }} data-decimals="{{ . }}"{{ end }}>{{ .value }}</span>
@@ -583,6 +603,7 @@ orders-db-upgrade   UpdateVersion   <span class="t-ok">Successful</span>   6m</c
                 </li>
                 {{ end }}
             </ul>
+            </div>
         </div>
     </section>
     {{ end }}
@@ -704,32 +725,28 @@ orders-db-upgrade   UpdateVersion   <span class="t-ok">Successful</span>   6m</c
                 <p class="hp-eyebrow is-inline-flex is-align-items-center"><span class="hp-eyebrow__num is-inline-flex is-align-items-center">07</span>{{ .eyebrow }}</p>
                 <h2 class="hp-h2" id="hpOssTitle">{{ .title }}</h2>
                 <p class="hp-sub">{{ .subtitle }}</p>
-                <ul class="hp-oss__links" role="list">
-                    {{ range .links }}
-                    <li><a class="hp-oss__link is-flex is-align-items-center has-text-weight-medium" href="{{ .url }}">{{ partial "home/icon.html" (dict "name" .icon "size" 16) }}<span>{{ .text }}</span>{{ partial "home/icon.html" (dict "name" "arrow-right" "size" 14 "class" "hp-oss__arrow") }}</a></li>
-                    {{ end }}
-                </ul>
-            </header>
-            </div>
-            <div class="column is-6">
-            <div class="hp-oss__side hp-reveal">
-                <ul class="hp-repos" role="list">
-                    {{ range .repos }}
-                    <li>
-                        <a class="hp-card hp-card--link hp-repo is-relative p-20" href="{{ .url }}">
-                            <span class="hp-repo__top is-flex is-justify-content-space-between is-align-items-center mb-16"><span class="hp-repo__logo">{{ partial "home/tech.html" (dict "name" .name "size" 26) }}</span><span class="hp-product__go">{{ partial "home/icon.html" (dict "name" "arrow-up-right" "size" 14) }}</span></span>
-                            <span class="hp-repo__name">github.com/<b>{{ .name }}</b></span>
-                            <span class="hp-repo__desc">{{ .description }}</span>
-                        </a>
-                    </li>
-                    {{ end }}
-                </ul>
                 <div class="hp-eco">
                     <p class="hp-label">{{ .ecosystem_title }}</p>
                     <ul class="hp-chips hp-chips--lg hp-chips--logo is-flex-wrap-wrap" role="list">
                         {{ range .ecosystem }}<li>{{ partial "home/tech.html" (dict "name" . "size" 16) }}{{ . }}</li>{{ end }}
                     </ul>
                 </div>
+            </header>
+            </div>
+            <div class="column is-6">
+            <div class="hp-oss__side hp-reveal">
+                <ul class="hp-repos" role="list">
+                    {{ range .channels }}
+                    <li>
+                        <a class="hp-card hp-card--link hp-repo is-relative p-20" href="{{ .url }}">
+                            <span class="hp-repo__top is-flex is-justify-content-space-between is-align-items-center mb-16"><span class="hp-repo__logo">{{ partial "home/icon.html" (dict "name" .icon "size" 20) }}</span><span class="hp-product__go">{{ partial "home/icon.html" (dict "name" "arrow-up-right" "size" 14) }}</span></span>
+                            <span class="hp-repo__title">{{ .title }}</span>
+                            <span class="hp-repo__desc">{{ .description }}</span>
+                            <span class="hp-repo__name mt-10">{{ .display }}</span>
+                        </a>
+                    </li>
+                    {{ end }}
+                </ul>
             </div>
             </div>
             </div>
