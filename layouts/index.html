@@ -341,7 +341,9 @@
                     <span class="hp-dbgrid__name">{{ .name }}</span>
                 </li>
                 {{ end }}
-                <li class="hp-dbgrid__item hp-dbgrid__item--more is-relative is-flex"><span>{{ .more }}</span></li>
+                {{ $n := len .items }}
+                {{/* Span the empty slots left in the last row at 3, 4 and 7 columns (a full row when there are none). */}}
+                <li class="hp-dbgrid__item hp-dbgrid__item--more is-relative is-flex" style="{{ printf "--fill3:%d;--fill4:%d;--fill7:%d" (sub 3 (mod $n 3)) (sub 4 (mod $n 4)) (sub 7 (mod $n 7)) | safeCSS }}"><span>{{ .more }}</span></li>
                 {{/* Phones show the first 12 engines and this link instead of the rest. */}}
                 <li class="hp-dbgrid__all"><a class="hp-link is-flex is-align-items-center is-justify-content-space-between has-text-weight-medium" href="{{ .cta_url }}"><span>+{{ sub (len .items) 12 }} more engines</span><span class="is-inline-flex is-align-items-center">See all {{ partial "home/icon.html" (dict "name" "arrow-right" "size" 14) }}</span></a></li>
             </ul>
@@ -623,6 +625,7 @@ orders-db-upgrade   UpdateVersion   <span class="t-ok">Successful</span>   6m</c
                 </div>
                 <div class="column is-5 hp-head__col hp-head__aside pb-18">
                     <p class="hp-sub">{{ .subtitle }}</p>
+                    {{ if .cta_url }}<a class="hp-link is-inline-flex is-align-items-center has-text-weight-medium" href="{{ .cta_url }}">{{ .cta_text }} {{ partial "home/icon.html" (dict "name" "arrow-right" "size" 14) }}</a>{{ end }}
                 </div>
                 </div>
             </header>

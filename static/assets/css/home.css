@@ -472,7 +472,7 @@ body { overflow-x: hidden; overflow-x: clip; }
 /* Wide screens: keep headings and copy off the page rails (grids and cards still
    run rail to rail). Same 32px inset as the footer. */
 @media (min-width: 1280px) {
-    .hp-head, .hp-final__grid { padding-left: 32px; padding-right: 32px; }
+    .hp-head, .hp-final__grid, .hp-how { padding-left: 32px; padding-right: 32px; }
     .hp-oss .hp-head { padding-right: 0; } /* sits beside the repo grid, not a rail */
 }
 
@@ -651,12 +651,12 @@ body { overflow-x: hidden; overflow-x: clip; }
     /* The install output is wider than a phone; fade the edge so it reads as scrollable. */
     .hp-how__panel .hp-code { font-size: 11.5px; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
 }
-@media (min-width: 640px) { .hp-dbgrid { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 900px) { .hp-dbgrid { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 640px) { .hp-dbgrid { grid-template-columns: repeat(3, 1fr); } .hp-dbgrid__item--more { grid-column: span var(--fill3, 3); } }
+@media (min-width: 900px) { .hp-dbgrid { grid-template-columns: repeat(4, 1fr); } .hp-dbgrid__item--more { grid-column: span var(--fill4, 4); font-size: 11.5px; } }
 @media (min-width: 1100px) {
     .hp-dbgrid { grid-template-columns: repeat(7, 1fr); }
     .hp-dbgrid__item { flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 16px; min-height: 0; }
-    .hp-dbgrid__item--more { grid-column: span 1; justify-content: center; font-size: 11.5px; }
+    .hp-dbgrid__item--more { grid-column: span var(--fill7, 1); justify-content: center; font-size: 11.5px; }
 }
 
 /* ---------- Bento ---------- */
@@ -952,6 +952,14 @@ body { overflow-x: hidden; overflow-x: clip; }
 @media (min-width: 1280px) {
     .hp-footer__news, .hp-footer__top, .hp-footer__bottom { padding-left: 32px; padding-right: 32px; }
 }
+
+/* ---------- Back-to-top (shared base layout): square and flat like the rest of the page.
+   "html" in front outranks main.css, which loads later and draws a round green outline. */
+html .go-to-top { display: grid; place-items: center; width: 40px; height: 40px; right: 24px; bottom: 24px; padding: 0; line-height: 1; border-radius: 3px; border: 1px solid var(--hp-border-strong); background: var(--hp-surface); color: var(--hp-text); box-shadow: var(--hp-shadow-md); transition: opacity 240ms var(--hp-ease), background-color var(--hp-fast), border-color var(--hp-fast); }
+html .go-to-top:not(.is-visible) { pointer-events: none; }
+html .go-to-top:hover { background: var(--hp-bg); border-color: var(--hp-text); }
+html .go-to-top:focus-visible { outline: 2px solid var(--hp-accent); outline-offset: 2px; }
+html .go-to-top .hp-icon { color: var(--hp-text); }
 
 /* ---------- Cookie notice (replaces the site-wide bar on the homepage) ---------- */
 .hp-cookie { /* Bottom-right: the chat widget owns bottom-left. Sits above the site's .go-to-top button (z-index 999) until dismissed. */ position: fixed; right: 16px; bottom: 16px; z-index: 1000; width: min(380px, calc(100vw - 32px)); display: grid; gap: 14px; background: var(--hp-surface); border: 1px solid var(--hp-border); border-radius: var(--hp-r-lg); box-shadow: var(--hp-shadow-xl); font: 400 13.5px/1.55 var(--hp-font-body); color: var(--hp-text-2); animation: hp-fade 320ms var(--hp-ease);
