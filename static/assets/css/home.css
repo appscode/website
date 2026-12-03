@@ -93,7 +93,7 @@
     --hp-term-num: #F9A8D4;
     --hp-term-ok: #3DDC84;
     --hp-term-kind: #C4B5FD;
-    --hp-nav-bg: rgba(250, 250, 250, .8);
+    --hp-nav-bg: rgba(255, 255, 255, .86); /* same white as the hero top, at rest and pinned */
     --hp-grid-line: rgba(17, 26, 33, .05);
     --hp-hover: rgba(17, 26, 33, .045);
     --hp-wordmark: #EEEFF1;
@@ -296,14 +296,12 @@ body { overflow-x: hidden; overflow-x: clip; }
    the announcement iframe above it scrolls away normally. */
 .hp-header { display: contents; }
 .hp-nav { position: sticky; top: 0; z-index: 50; }
-.hp-nav { background: var(--hp-nav-bg); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); border-bottom: 1px solid transparent; transition: border-color var(--hp-fast), background-color var(--hp-fast), box-shadow var(--hp-fast);
+.hp-nav { background: var(--hp-nav-bg); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); border-bottom: 1px solid var(--hp-border); transition: border-color var(--hp-fast), background-color var(--hp-fast), box-shadow var(--hp-fast);
 }
-/* Pinned state: once the page scrolls the bar compacts (64 → 56px), turns a crisper frosted
-   white and gains a hairline + soft shadow. Everything eases so it never jumps. */
+/* Pinned state: once the page scrolls the bar compacts (64 → 56px), blurs a little more
+   and gains a soft shadow. Colour and hairline stay the same, so it never changes tone. */
 .hp-header.is-scrolled .hp-nav, .hp-header.is-open .hp-nav {
-    background: rgba(255, 255, 255, .86);
     -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
-    border-bottom-color: var(--hp-border);
     box-shadow: 0 1px 0 rgba(17, 26, 33, .02), 0 10px 30px -18px rgba(17, 26, 33, .22);
 }
 .hp-header.is-scrolled .hp-nav__bar { height: 56px; }
